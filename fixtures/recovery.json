@@ -1,0 +1,768 @@
+{
+  "format": "mode4-recording",
+  "v": 1,
+  "meta": {
+    "title": "Pocket Garden",
+    "question": "Will Pip the sprout still be here after a restart?",
+    "origin": "synthetic",
+    "originNote": "Illustrative events written for this demonstration. No agents ran.",
+    "scene": {
+      "kind": "pocket-garden",
+      "clause": "R07"
+    }
+  },
+  "events": [
+    {
+      "v": 1,
+      "run": "garden-07",
+      "stage": 1,
+      "seq": 1,
+      "id": "ev01",
+      "source": "fixture:garden-07/1",
+      "scope": "garden",
+      "atMs": 0,
+      "kind": "scope",
+      "actor": "relay",
+      "specId": "s1",
+      "sections": [
+        "Background",
+        "Planting",
+        "Watering",
+        "Saving"
+      ],
+      "clauses": [
+        {
+          "id": "R05",
+          "text": "Planting a sprout shows its name in the pot.",
+          "span": "Planting"
+        },
+        {
+          "id": "R06",
+          "text": "Watering a sprout adds one to its water count.",
+          "span": "Watering"
+        },
+        {
+          "id": "R07",
+          "text": "A saved sprout is still in its pot after a restart.",
+          "span": "Saving"
+        }
+      ],
+      "exclusions": [
+        {
+          "span": "Background",
+          "rationale": "It sets the scene and asks for nothing"
+        }
+      ],
+      "requiredChecks": [
+        "clean-start",
+        "cumulative"
+      ],
+      "title": "Scope recorded",
+      "excerpt": "Every section of the specification is mapped to a clause, or has a reason for leaving it out."
+    },
+    {
+      "v": 1,
+      "run": "garden-07",
+      "stage": 1,
+      "seq": 2,
+      "id": "ev02",
+      "source": "fixture:garden-07/2",
+      "scope": "garden",
+      "atMs": 4000,
+      "kind": "assignment",
+      "actor": "relay",
+      "specId": "s1",
+      "epoch": 1,
+      "owner": "forge",
+      "recipients": [
+        "forge",
+        "redteam",
+        "revive"
+      ],
+      "partCount": 3,
+      "parts": [
+        1,
+        2,
+        3
+      ],
+      "clauses": [
+        "R05",
+        "R06",
+        "R07"
+      ],
+      "baseRevision": "51c7e0a9d2f84b36a1509cde7723f4b8065d9e12",
+      "title": "Handoff sent",
+      "excerpt": "The complete task and specification went to every seat in three numbered parts."
+    },
+    {
+      "v": 1,
+      "run": "garden-07",
+      "stage": 1,
+      "seq": 3,
+      "id": "ev03",
+      "source": "fixture:garden-07/3",
+      "scope": "garden",
+      "atMs": 7000,
+      "kind": "ack",
+      "actor": "forge",
+      "specId": "s1",
+      "epoch": 1,
+      "owner": "forge",
+      "recipients": [
+        "relay"
+      ],
+      "partCount": 3,
+      "parts": [
+        1,
+        2,
+        3
+      ],
+      "clauses": [
+        "R05",
+        "R06",
+        "R07"
+      ],
+      "baseRevision": "51c7e0a9d2f84b36a1509cde7723f4b8065d9e12",
+      "title": "Handoff acknowledged",
+      "excerpt": "Received parts 1, 2 and 3. Assigned clauses: R05, R06, R07."
+    },
+    {
+      "v": 1,
+      "run": "garden-07",
+      "stage": 1,
+      "seq": 4,
+      "id": "ev04",
+      "source": "fixture:garden-07/4",
+      "scope": "garden",
+      "atMs": 10000,
+      "kind": "ack",
+      "actor": "redteam",
+      "specId": "s1",
+      "epoch": 1,
+      "owner": "forge",
+      "recipients": [
+        "relay"
+      ],
+      "partCount": 3,
+      "parts": [
+        1,
+        2,
+        3
+      ],
+      "clauses": [
+        "R05",
+        "R06",
+        "R07"
+      ],
+      "baseRevision": "51c7e0a9d2f84b36a1509cde7723f4b8065d9e12",
+      "title": "Handoff acknowledged",
+      "excerpt": "Received parts 1, 2 and 3. Assigned clauses: R05, R06, R07."
+    },
+    {
+      "v": 1,
+      "run": "garden-07",
+      "stage": 1,
+      "seq": 5,
+      "id": "ev05",
+      "source": "fixture:garden-07/5",
+      "scope": "garden",
+      "atMs": 13000,
+      "kind": "ack",
+      "actor": "revive",
+      "specId": "s1",
+      "epoch": 1,
+      "owner": "forge",
+      "recipients": [
+        "relay"
+      ],
+      "partCount": 3,
+      "parts": [
+        1,
+        2,
+        3
+      ],
+      "clauses": [
+        "R05",
+        "R06",
+        "R07"
+      ],
+      "baseRevision": "51c7e0a9d2f84b36a1509cde7723f4b8065d9e12",
+      "title": "Handoff acknowledged",
+      "excerpt": "Received parts 1, 2 and 3. Assigned clauses: R05, R06, R07."
+    },
+    {
+      "v": 1,
+      "run": "garden-07",
+      "stage": 1,
+      "seq": 6,
+      "id": "ev06",
+      "source": "fixture:garden-07/6",
+      "scope": "garden",
+      "atMs": 18000,
+      "kind": "reconcile",
+      "actor": "redteam",
+      "specId": "s1",
+      "subject": "coverage",
+      "outcome": "agreed",
+      "clauses": [
+        "R05",
+        "R06",
+        "R07"
+      ],
+      "resolves": [],
+      "detail": "RedTeam read the original specification and found the same clauses.",
+      "evidenceRef": "fixture:coverage-review",
+      "title": "Clause list confirmed"
+    },
+    {
+      "v": 1,
+      "run": "garden-07",
+      "stage": 1,
+      "seq": 7,
+      "id": "ev07",
+      "source": "fixture:garden-07/7",
+      "scope": "garden",
+      "atMs": 22000,
+      "kind": "expectation",
+      "actor": "redteam",
+      "specId": "s1",
+      "expectations": [
+        {
+          "clause": "R05",
+          "expected": "Pip"
+        },
+        {
+          "clause": "R06",
+          "expected": "1"
+        },
+        {
+          "clause": "R07",
+          "expected": "Pip"
+        }
+      ],
+      "interpretation": "Plant Pip, water once, save and restart. The pot should still hold Pip. This was written before any build was read.",
+      "evidenceRef": "fixture:expectations",
+      "title": "Expectation recorded"
+    },
+    {
+      "v": 1,
+      "run": "garden-07",
+      "stage": 1,
+      "seq": 8,
+      "id": "ev08",
+      "source": "fixture:garden-07/8",
+      "scope": "garden",
+      "atMs": 24000,
+      "kind": "checkpoint",
+      "actor": "relay",
+      "epoch": 1,
+      "revision": "51c7e0a9d2f84b36a1509cde7723f4b8065d9e12",
+      "completed": [
+        "Project starts",
+        "Handoff acknowledged"
+      ],
+      "remaining": [
+        "R05",
+        "R06",
+        "R07"
+      ],
+      "reason": "Everyone agreed this baseline before work began.",
+      "title": "Checkpoint saved"
+    },
+    {
+      "v": 1,
+      "run": "garden-07",
+      "stage": 1,
+      "seq": 9,
+      "id": "ev09",
+      "source": "fixture:garden-07/9",
+      "scope": "garden",
+      "atMs": 69000,
+      "kind": "candidate",
+      "phase": "submitted",
+      "actor": "forge",
+      "epoch": 1,
+      "revision": "8bd210e47c5f90a3b6d81e2f4057c9ab13d6e870",
+      "authors": [
+        "forge"
+      ],
+      "clauses": [
+        "R05",
+        "R06",
+        "R07"
+      ],
+      "title": "Build submitted",
+      "excerpt": "Forge planted Pip, counted the water and saved the garden. A restart has not been tested."
+    },
+    {
+      "v": 1,
+      "run": "garden-07",
+      "stage": 1,
+      "seq": 10,
+      "id": "ev10",
+      "source": "fixture:garden-07/10",
+      "scope": "garden",
+      "atMs": 75000,
+      "kind": "candidate",
+      "phase": "integrated",
+      "actor": "relay",
+      "epoch": 1,
+      "revision": "8bd210e47c5f90a3b6d81e2f4057c9ab13d6e870",
+      "authors": [
+        "forge"
+      ],
+      "clauses": [
+        "R05",
+        "R06",
+        "R07"
+      ],
+      "title": "Build integrated",
+      "excerpt": "Relay integrated the active writer’s revision. Earlier results do not carry over to it."
+    },
+    {
+      "v": 1,
+      "run": "garden-07",
+      "stage": 1,
+      "seq": 11,
+      "id": "ev11",
+      "source": "fixture:garden-07/11",
+      "scope": "garden",
+      "atMs": 83000,
+      "kind": "check",
+      "actor": "revive",
+      "epoch": 1,
+      "specId": "s1",
+      "suite": "clean-start",
+      "revision": "8bd210e47c5f90a3b6d81e2f4057c9ab13d6e870",
+      "method": "Clone the revision into an empty folder and start the game",
+      "expected": "exit 0",
+      "observed": "exit 0",
+      "result": "pass",
+      "evidenceRef": "fixture:garden-07/clean-start/8bd210e",
+      "title": "It starts cleanly"
+    },
+    {
+      "v": 1,
+      "run": "garden-07",
+      "stage": 1,
+      "seq": 12,
+      "id": "ev12",
+      "source": "fixture:garden-07/12",
+      "scope": "garden",
+      "atMs": 91000,
+      "kind": "check",
+      "actor": "redteam",
+      "epoch": 1,
+      "specId": "s1",
+      "clause": "R05",
+      "revision": "8bd210e47c5f90a3b6d81e2f4057c9ab13d6e870",
+      "method": "Plant a sprout called Pip, then read the name on the pot",
+      "expected": "Pip",
+      "observed": "Pip",
+      "result": "pass",
+      "evidenceRef": "fixture:garden-07/R05/8bd210e",
+      "title": "The name appears"
+    },
+    {
+      "v": 1,
+      "run": "garden-07",
+      "stage": 1,
+      "seq": 13,
+      "id": "ev13",
+      "source": "fixture:garden-07/13",
+      "scope": "garden",
+      "atMs": 99000,
+      "kind": "check",
+      "actor": "redteam",
+      "epoch": 1,
+      "specId": "s1",
+      "clause": "R06",
+      "revision": "8bd210e47c5f90a3b6d81e2f4057c9ab13d6e870",
+      "method": "Water Pip once, then read the water count",
+      "expected": "1",
+      "observed": "1",
+      "result": "pass",
+      "evidenceRef": "fixture:garden-07/R06/8bd210e",
+      "title": "Watering is counted"
+    },
+    {
+      "v": 1,
+      "run": "garden-07",
+      "stage": 1,
+      "seq": 14,
+      "id": "ev14",
+      "source": "fixture:garden-07/14",
+      "scope": "garden",
+      "atMs": 107000,
+      "kind": "check",
+      "actor": "redteam",
+      "epoch": 1,
+      "specId": "s1",
+      "clause": "R07",
+      "revision": "8bd210e47c5f90a3b6d81e2f4057c9ab13d6e870",
+      "method": "Restart Pocket Garden and check the saved plant name",
+      "expected": "Pip",
+      "observed": "Empty",
+      "result": "fail",
+      "evidenceRef": "fixture:garden-07/R07/8bd210e",
+      "title": "An empty pot",
+      "excerpt": "Plant Pip, save, then restart. The pot loads without Pip."
+    },
+    {
+      "v": 1,
+      "run": "garden-07",
+      "stage": 1,
+      "seq": 15,
+      "id": "ev15",
+      "source": "fixture:garden-07/15",
+      "scope": "garden",
+      "atMs": 122000,
+      "kind": "blocker",
+      "actor": "forge",
+      "epoch": 1,
+      "revision": "51c7e0a9d2f84b36a1509cde7723f4b8065d9e12",
+      "completed": [
+        "R05",
+        "R06"
+      ],
+      "remaining": [
+        "R07"
+      ],
+      "reason": "The repair cannot be finished in this workspace. The baseline and the steps to reproduce the failure are attached.",
+      "title": "Writer reports a blocker"
+    },
+    {
+      "v": 1,
+      "run": "garden-07",
+      "stage": 1,
+      "seq": 16,
+      "id": "ev16",
+      "source": "fixture:garden-07/16",
+      "scope": "garden",
+      "atMs": 137000,
+      "kind": "transfer",
+      "actor": "relay",
+      "oldOwner": "forge",
+      "newOwner": "revive",
+      "revokedEpoch": 1,
+      "nextEpoch": 2,
+      "checkpointRef": "ev08",
+      "reason": "Forge reported a blocker. Revive continues from the agreed checkpoint.",
+      "title": "Ownership transferred"
+    },
+    {
+      "v": 1,
+      "run": "garden-07",
+      "stage": 1,
+      "seq": 17,
+      "id": "ev17",
+      "source": "fixture:garden-07/17",
+      "scope": "garden",
+      "atMs": 141000,
+      "kind": "assignment",
+      "actor": "relay",
+      "specId": "s1",
+      "epoch": 2,
+      "owner": "revive",
+      "recipients": [
+        "forge",
+        "redteam",
+        "revive"
+      ],
+      "partCount": 3,
+      "parts": [
+        1,
+        2,
+        3
+      ],
+      "clauses": [
+        "R05",
+        "R06",
+        "R07"
+      ],
+      "baseRevision": "51c7e0a9d2f84b36a1509cde7723f4b8065d9e12",
+      "title": "Handoff sent again",
+      "excerpt": "The full task, the specification and the failed check went to every seat."
+    },
+    {
+      "v": 1,
+      "run": "garden-07",
+      "stage": 1,
+      "seq": 18,
+      "id": "ev18",
+      "source": "fixture:garden-07/18",
+      "scope": "garden",
+      "atMs": 144000,
+      "kind": "ack",
+      "actor": "forge",
+      "specId": "s1",
+      "epoch": 2,
+      "owner": "revive",
+      "recipients": [
+        "relay"
+      ],
+      "partCount": 3,
+      "parts": [
+        1,
+        2,
+        3
+      ],
+      "clauses": [
+        "R05",
+        "R06",
+        "R07"
+      ],
+      "baseRevision": "51c7e0a9d2f84b36a1509cde7723f4b8065d9e12",
+      "title": "Handoff acknowledged",
+      "excerpt": "Received parts 1, 2 and 3. Assigned clauses: R05, R06, R07."
+    },
+    {
+      "v": 1,
+      "run": "garden-07",
+      "stage": 1,
+      "seq": 19,
+      "id": "ev19",
+      "source": "fixture:garden-07/19",
+      "scope": "garden",
+      "atMs": 147000,
+      "kind": "ack",
+      "actor": "redteam",
+      "specId": "s1",
+      "epoch": 2,
+      "owner": "revive",
+      "recipients": [
+        "relay"
+      ],
+      "partCount": 3,
+      "parts": [
+        1,
+        2,
+        3
+      ],
+      "clauses": [
+        "R05",
+        "R06",
+        "R07"
+      ],
+      "baseRevision": "51c7e0a9d2f84b36a1509cde7723f4b8065d9e12",
+      "title": "Handoff acknowledged",
+      "excerpt": "Received parts 1, 2 and 3. Assigned clauses: R05, R06, R07."
+    },
+    {
+      "v": 1,
+      "run": "garden-07",
+      "stage": 1,
+      "seq": 20,
+      "id": "ev20",
+      "source": "fixture:garden-07/20",
+      "scope": "garden",
+      "atMs": 150000,
+      "kind": "ack",
+      "actor": "revive",
+      "specId": "s1",
+      "epoch": 2,
+      "owner": "revive",
+      "recipients": [
+        "relay"
+      ],
+      "partCount": 3,
+      "parts": [
+        1,
+        2,
+        3
+      ],
+      "clauses": [
+        "R05",
+        "R06",
+        "R07"
+      ],
+      "baseRevision": "51c7e0a9d2f84b36a1509cde7723f4b8065d9e12",
+      "title": "Handoff acknowledged",
+      "excerpt": "Received parts 1, 2 and 3. Assigned clauses: R05, R06, R07."
+    },
+    {
+      "v": 1,
+      "run": "garden-07",
+      "stage": 1,
+      "seq": 21,
+      "id": "ev21",
+      "source": "fixture:garden-07/21",
+      "scope": "garden",
+      "atMs": 195000,
+      "kind": "candidate",
+      "phase": "submitted",
+      "actor": "revive",
+      "epoch": 2,
+      "revision": "3a904fe01234567890abcdef01234567890abcde",
+      "authors": [
+        "revive"
+      ],
+      "clauses": [
+        "R05",
+        "R06",
+        "R07"
+      ],
+      "title": "Build submitted",
+      "excerpt": "Revive restored the checkpoint in its own workspace and corrected how the garden is saved."
+    },
+    {
+      "v": 1,
+      "run": "garden-07",
+      "stage": 1,
+      "seq": 22,
+      "id": "ev22",
+      "source": "fixture:garden-07/22",
+      "scope": "garden",
+      "atMs": 201000,
+      "kind": "candidate",
+      "phase": "integrated",
+      "actor": "relay",
+      "epoch": 2,
+      "revision": "3a904fe01234567890abcdef01234567890abcde",
+      "authors": [
+        "revive"
+      ],
+      "clauses": [
+        "R05",
+        "R06",
+        "R07"
+      ],
+      "title": "Build integrated",
+      "excerpt": "Relay integrated the active writer’s revision. Earlier results do not carry over to it."
+    },
+    {
+      "v": 1,
+      "run": "garden-07",
+      "stage": 1,
+      "seq": 23,
+      "id": "ev23",
+      "source": "fixture:garden-07/23",
+      "scope": "garden",
+      "atMs": 209000,
+      "kind": "check",
+      "actor": "redteam",
+      "epoch": 2,
+      "specId": "s1",
+      "suite": "clean-start",
+      "revision": "3a904fe01234567890abcdef01234567890abcde",
+      "method": "Clone the revision into an empty folder and start the game",
+      "expected": "exit 0",
+      "observed": "exit 0",
+      "result": "pass",
+      "evidenceRef": "fixture:garden-07/clean-start/3a904fe",
+      "title": "It starts cleanly"
+    },
+    {
+      "v": 1,
+      "run": "garden-07",
+      "stage": 1,
+      "seq": 24,
+      "id": "ev24",
+      "source": "fixture:garden-07/24",
+      "scope": "garden",
+      "atMs": 217000,
+      "kind": "check",
+      "actor": "redteam",
+      "epoch": 2,
+      "specId": "s1",
+      "clause": "R05",
+      "revision": "3a904fe01234567890abcdef01234567890abcde",
+      "method": "Plant a sprout called Pip, then read the name on the pot",
+      "expected": "Pip",
+      "observed": "Pip",
+      "result": "pass",
+      "evidenceRef": "fixture:garden-07/R05/3a904fe",
+      "title": "The name appears"
+    },
+    {
+      "v": 1,
+      "run": "garden-07",
+      "stage": 1,
+      "seq": 25,
+      "id": "ev25",
+      "source": "fixture:garden-07/25",
+      "scope": "garden",
+      "atMs": 225000,
+      "kind": "check",
+      "actor": "redteam",
+      "epoch": 2,
+      "specId": "s1",
+      "clause": "R06",
+      "revision": "3a904fe01234567890abcdef01234567890abcde",
+      "method": "Water Pip once, then read the water count",
+      "expected": "1",
+      "observed": "1",
+      "result": "pass",
+      "evidenceRef": "fixture:garden-07/R06/3a904fe",
+      "title": "Watering is counted"
+    },
+    {
+      "v": 1,
+      "run": "garden-07",
+      "stage": 1,
+      "seq": 26,
+      "id": "ev26",
+      "source": "fixture:garden-07/26",
+      "scope": "garden",
+      "atMs": 233000,
+      "kind": "check",
+      "actor": "redteam",
+      "epoch": 2,
+      "specId": "s1",
+      "suite": "cumulative",
+      "revision": "3a904fe01234567890abcdef01234567890abcde",
+      "method": "Run every earlier check again on this revision",
+      "expected": "exit 0",
+      "observed": "exit 0",
+      "result": "pass",
+      "evidenceRef": "fixture:garden-07/cumulative/3a904fe",
+      "title": "Earlier work still holds"
+    },
+    {
+      "v": 1,
+      "run": "garden-07",
+      "stage": 1,
+      "seq": 27,
+      "id": "ev27",
+      "source": "fixture:garden-07/27",
+      "scope": "garden",
+      "atMs": 241000,
+      "kind": "check",
+      "actor": "redteam",
+      "epoch": 2,
+      "specId": "s1",
+      "clause": "R07",
+      "revision": "3a904fe01234567890abcdef01234567890abcde",
+      "method": "Restart Pocket Garden and check the saved plant name",
+      "expected": "Pip",
+      "observed": "Pip",
+      "result": "pass",
+      "evidenceRef": "fixture:garden-07/R07/3a904fe",
+      "title": "Pip is back"
+    },
+    {
+      "v": 1,
+      "run": "garden-07",
+      "stage": 1,
+      "seq": 28,
+      "id": "ev28",
+      "source": "fixture:garden-07/28",
+      "scope": "garden",
+      "atMs": 252000,
+      "kind": "close",
+      "actor": "relay",
+      "revision": "3a904fe01234567890abcdef01234567890abcde",
+      "verdict": "released",
+      "supports": [
+        "ev23",
+        "ev24",
+        "ev25",
+        "ev26",
+        "ev27"
+      ],
+      "outstanding": [],
+      "title": "Release recorded",
+      "excerpt": "Relay accepted this build and cited the independent results on this exact revision."
+    }
+  ]
+}

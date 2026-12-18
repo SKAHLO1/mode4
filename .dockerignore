@@ -1,0 +1,12 @@
+node_modules
+dist
+bin
+runs
+test-results
+playwright-report
+*.tgz
+.claude
+.git
+.github
+Dockerfile
+.dockerignore

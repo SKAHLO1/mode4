@@ -3,4 +3,6 @@ dist/
 runs/
 test-results/
 playwright-report/
+bin
+*.tgz
 .claude/

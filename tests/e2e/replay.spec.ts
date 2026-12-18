@@ -104,7 +104,8 @@ test('every bundled run shows its calculated outcome and its origin', async ({ p
 test('playback runs, changes speed, pauses and finishes', async ({ page }) => {
   await page.getByLabel('Playback speed').selectOption('4');
   await page.getByRole('button', { name: 'Play replay' }).click();
-  await expect(position(page)).toHaveText('Event 3 of 28');
+  // A slow machine can step past any one event between two looks, so wait for movement.
+  await expect(position(page)).toHaveText(/^Event ([2-9]|1\d|2[0-7]) of 28$/);
   await page.getByRole('button', { name: 'Pause replay' }).click();
   const paused = (await position(page).textContent()) ?? '';
   await page.waitForTimeout(700);

@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - run: npm run verify
+      - name: Keep the package
+        if: matrix.os == 'ubuntu-latest'
+        run: npm pack
+      - uses: actions/upload-artifact@v4
+        if: matrix.os == 'ubuntu-latest'
+        with:
+          name: mode4-package
+          path: mode4-*.tgz
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report-${{ matrix.os }}
+          path: test-results/
+
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t mode4:ci .
+      - name: Start the image the way a deployment would
+        run: |
+          docker run -d --name mode4 --read-only --cap-drop ALL -p 4174:4174 mode4:ci
+          for i in $(seq 1 30); do
+            [ "$(docker inspect -f '{{.State.Health.Status}}' mode4)" = healthy ] && break
+            sleep 1
+          done
+          docker inspect -f '{{.State.Health.Status}}' mode4 | grep -qx healthy
+          curl -fsS http://127.0.0.1:4174/healthz
+          curl -fsS http://127.0.0.1:4174/ | grep -q '<div id="root">'
+          [ "$(docker exec mode4 whoami)" = node ]
+          docker stop mode4

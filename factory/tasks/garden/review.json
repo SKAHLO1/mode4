@@ -1,0 +1,8 @@
+{
+  "interpretation": "Plant Pip, water once, then start the game again. The pot should still hold Pip.",
+  "probes": [
+    { "clause": "R05", "method": "Plant a sprout called Pip, then read the name on the pot", "steps": [["garden.mjs", "plant", "Pip"]], "expected": "Pip" },
+    { "clause": "R06", "method": "Plant Pip, water once, then read the water count", "steps": [["garden.mjs", "plant", "Pip"], ["garden.mjs", "water"]], "expected": "1" },
+    { "clause": "R07", "method": "Plant Pip, start the game again as a new process, then read the name on the pot", "steps": [["garden.mjs", "plant", "Pip"], ["garden.mjs", "show"]], "expected": "Pip" }
+  ]
+}

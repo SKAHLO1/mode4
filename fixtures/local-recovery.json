@@ -1,0 +1,733 @@
+{
+  "format": "mode4-recording",
+  "v": 1,
+  "meta": {
+    "title": "Pocket Garden, practice run",
+    "question": "Will Pip the sprout still be here after a restart?",
+    "origin": "local-run",
+    "originNote": "Recorded by the local practice factory. The writers are scripted. Commits and checks are real. No model or BAND room was involved.",
+    "scene": {
+      "kind": "pocket-garden",
+      "clause": "R07"
+    }
+  },
+  "events": [
+    {
+      "v": 1,
+      "run": "practice-recovery-20261217011207",
+      "stage": 1,
+      "seq": 1,
+      "id": "ev01",
+      "source": "events.jsonl#1",
+      "actor": "relay",
+      "scope": "garden",
+      "atMs": 743,
+      "kind": "scope",
+      "specId": "garden-s1",
+      "sections": [
+        "Background",
+        "Planting",
+        "Watering",
+        "Saving"
+      ],
+      "clauses": [
+        {
+          "id": "R05",
+          "text": "Running `node garden.mjs plant Pip` must put a sprout called Pip in the pot and print its name.",
+          "span": "Planting"
+        },
+        {
+          "id": "R06",
+          "text": "Running `node garden.mjs water` must add one to the water count and print the new count.",
+          "span": "Watering"
+        },
+        {
+          "id": "R07",
+          "text": "A planted sprout must still be in its pot after the game restarts. After planting Pip, running `node garden.mjs show` as a new process must print `Pip`. An empty pot prints `Empty`. The game keeps its save file in the folder named by `GARDEN_HOME`.",
+          "span": "Saving"
+        }
+      ],
+      "exclusions": [
+        {
+          "span": "Background",
+          "rationale": "It sets the scene and asks for nothing"
+        }
+      ],
+      "requiredChecks": [
+        "clean-start",
+        "cumulative"
+      ]
+    },
+    {
+      "v": 1,
+      "run": "practice-recovery-20261217011207",
+      "stage": 1,
+      "seq": 2,
+      "id": "ev02",
+      "source": "events.jsonl#2",
+      "actor": "relay",
+      "scope": "garden",
+      "atMs": 836,
+      "kind": "assignment",
+      "specId": "garden-s1",
+      "epoch": 1,
+      "owner": "forge",
+      "recipients": [
+        "forge",
+        "redteam",
+        "revive"
+      ],
+      "partCount": 3,
+      "parts": [
+        1,
+        2,
+        3
+      ],
+      "clauses": [
+        "R05",
+        "R06",
+        "R07"
+      ],
+      "baseRevision": "f06e2c14a987a4fd606f812f3daf805549223836"
+    },
+    {
+      "v": 1,
+      "run": "practice-recovery-20261217011207",
+      "stage": 1,
+      "seq": 3,
+      "id": "ev03",
+      "source": "events.jsonl#3",
+      "actor": "forge",
+      "scope": "garden",
+      "atMs": 910,
+      "title": "Handoff acknowledged",
+      "kind": "ack",
+      "specId": "garden-s1",
+      "epoch": 1,
+      "owner": "forge",
+      "recipients": [
+        "relay"
+      ],
+      "partCount": 3,
+      "parts": [
+        1,
+        2,
+        3
+      ],
+      "clauses": [
+        "R05",
+        "R06",
+        "R07"
+      ],
+      "baseRevision": "f06e2c14a987a4fd606f812f3daf805549223836"
+    },
+    {
+      "v": 1,
+      "run": "practice-recovery-20261217011207",
+      "stage": 1,
+      "seq": 4,
+      "id": "ev04",
+      "source": "events.jsonl#4",
+      "actor": "redteam",
+      "scope": "garden",
+      "atMs": 1133,
+      "title": "Handoff acknowledged",
+      "kind": "ack",
+      "specId": "garden-s1",
+      "epoch": 1,
+      "owner": "forge",
+      "recipients": [
+        "relay"
+      ],
+      "partCount": 3,
+      "parts": [
+        1,
+        2,
+        3
+      ],
+      "clauses": [
+        "R05",
+        "R06",
+        "R07"
+      ],
+      "baseRevision": "f06e2c14a987a4fd606f812f3daf805549223836"
+    },
+    {
+      "v": 1,
+      "run": "practice-recovery-20261217011207",
+      "stage": 1,
+      "seq": 5,
+      "id": "ev05",
+      "source": "events.jsonl#5",
+      "actor": "revive",
+      "scope": "garden",
+      "atMs": 1194,
+      "title": "Handoff acknowledged",
+      "kind": "ack",
+      "specId": "garden-s1",
+      "epoch": 1,
+      "owner": "forge",
+      "recipients": [
+        "relay"
+      ],
+      "partCount": 3,
+      "parts": [
+        1,
+        2,
+        3
+      ],
+      "clauses": [
+        "R05",
+        "R06",
+        "R07"
+      ],
+      "baseRevision": "f06e2c14a987a4fd606f812f3daf805549223836"
+    },
+    {
+      "v": 1,
+      "run": "practice-recovery-20261217011207",
+      "stage": 1,
+      "seq": 6,
+      "id": "ev06",
+      "source": "events.jsonl#6",
+      "actor": "redteam",
+      "scope": "garden",
+      "atMs": 1201,
+      "title": "Clause list confirmed",
+      "kind": "reconcile",
+      "specId": "garden-s1",
+      "subject": "coverage",
+      "outcome": "agreed",
+      "clauses": [
+        "R05",
+        "R06",
+        "R07"
+      ],
+      "resolves": [],
+      "detail": "RedTeam found R05, R06, R07 in the original text, matching the clause list.",
+      "evidenceRef": "evidence/ev06.txt"
+    },
+    {
+      "v": 1,
+      "run": "practice-recovery-20261217011207",
+      "stage": 1,
+      "seq": 7,
+      "id": "ev07",
+      "source": "events.jsonl#7",
+      "actor": "redteam",
+      "scope": "garden",
+      "atMs": 1204,
+      "kind": "expectation",
+      "specId": "garden-s1",
+      "expectations": [
+        {
+          "clause": "R05",
+          "expected": "Pip"
+        },
+        {
+          "clause": "R06",
+          "expected": "1"
+        },
+        {
+          "clause": "R07",
+          "expected": "Pip"
+        }
+      ],
+      "interpretation": "Plant Pip, water once, then start the game again. The pot should still hold Pip.",
+      "evidenceRef": "evidence/ev07.txt"
+    },
+    {
+      "v": 1,
+      "run": "practice-recovery-20261217011207",
+      "stage": 1,
+      "seq": 8,
+      "id": "ev08",
+      "source": "events.jsonl#8",
+      "actor": "relay",
+      "scope": "garden",
+      "atMs": 1267,
+      "kind": "checkpoint",
+      "epoch": 1,
+      "revision": "f06e2c14a987a4fd606f812f3daf805549223836",
+      "completed": [
+        "Baseline committed",
+        "Handoff acknowledged"
+      ],
+      "remaining": [
+        "R05",
+        "R06",
+        "R07"
+      ],
+      "reason": "Every seat acknowledged the handoff against this baseline."
+    },
+    {
+      "v": 1,
+      "run": "practice-recovery-20261217011207",
+      "stage": 1,
+      "seq": 9,
+      "id": "ev09",
+      "source": "events.jsonl#9",
+      "actor": "forge",
+      "scope": "garden",
+      "atMs": 2072,
+      "excerpt": "Scripted writer applied the prepared \"forgetful\" build.",
+      "kind": "candidate",
+      "epoch": 1,
+      "phase": "submitted",
+      "revision": "5cccdb665f90adbff2b2148c2256e9560fa0b8bd",
+      "authors": [
+        "forge"
+      ],
+      "clauses": [
+        "R05",
+        "R06",
+        "R07"
+      ]
+    },
+    {
+      "v": 1,
+      "run": "practice-recovery-20261217011207",
+      "stage": 1,
+      "seq": 10,
+      "id": "ev10",
+      "source": "events.jsonl#10",
+      "actor": "relay",
+      "scope": "garden",
+      "atMs": 2748,
+      "title": "Build integrated",
+      "excerpt": "Relay merged 5cccdb6. Earlier results do not carry over to this revision.",
+      "kind": "candidate",
+      "epoch": 1,
+      "phase": "integrated",
+      "revision": "70ab543e094d3601c53e845ad39a780bcf4e113c",
+      "authors": [
+        "forge"
+      ],
+      "clauses": [
+        "R05",
+        "R06",
+        "R07"
+      ]
+    },
+    {
+      "v": 1,
+      "run": "practice-recovery-20261217011207",
+      "stage": 1,
+      "seq": 11,
+      "id": "ev11",
+      "source": "events.jsonl#11",
+      "actor": "redteam",
+      "scope": "garden",
+      "atMs": 3272,
+      "title": "R05 passed",
+      "kind": "check",
+      "epoch": 1,
+      "specId": "garden-s1",
+      "clause": "R05",
+      "revision": "70ab543e094d3601c53e845ad39a780bcf4e113c",
+      "method": "Plant a sprout called Pip, then read the name on the pot",
+      "expected": "Pip",
+      "observed": "Pip",
+      "result": "pass",
+      "evidenceRef": "evidence/ev11.txt"
+    },
+    {
+      "v": 1,
+      "run": "practice-recovery-20261217011207",
+      "stage": 1,
+      "seq": 12,
+      "id": "ev12",
+      "source": "events.jsonl#12",
+      "actor": "redteam",
+      "scope": "garden",
+      "atMs": 4076,
+      "title": "R06 passed",
+      "kind": "check",
+      "epoch": 1,
+      "specId": "garden-s1",
+      "clause": "R06",
+      "revision": "70ab543e094d3601c53e845ad39a780bcf4e113c",
+      "method": "Plant Pip, water once, then read the water count",
+      "expected": "1",
+      "observed": "1",
+      "result": "pass",
+      "evidenceRef": "evidence/ev12.txt"
+    },
+    {
+      "v": 1,
+      "run": "practice-recovery-20261217011207",
+      "stage": 1,
+      "seq": 13,
+      "id": "ev13",
+      "source": "events.jsonl#13",
+      "actor": "redteam",
+      "scope": "garden",
+      "atMs": 4903,
+      "title": "R07 failed",
+      "kind": "check",
+      "epoch": 1,
+      "specId": "garden-s1",
+      "clause": "R07",
+      "revision": "70ab543e094d3601c53e845ad39a780bcf4e113c",
+      "method": "Plant Pip, start the game again as a new process, then read the name on the pot",
+      "expected": "Pip",
+      "observed": "Empty",
+      "result": "fail",
+      "evidenceRef": "evidence/ev13.txt"
+    },
+    {
+      "v": 1,
+      "run": "practice-recovery-20261217011207",
+      "stage": 1,
+      "seq": 14,
+      "id": "ev14",
+      "source": "events.jsonl#14",
+      "actor": "forge",
+      "scope": "garden",
+      "atMs": 4909,
+      "kind": "blocker",
+      "epoch": 1,
+      "revision": "f06e2c14a987a4fd606f812f3daf805549223836",
+      "completed": [
+        "R05",
+        "R06"
+      ],
+      "remaining": [
+        "R07",
+        "clean-start",
+        "cumulative"
+      ],
+      "reason": "The repair cannot be finished in this workspace. The last agreed baseline is safe to continue from."
+    },
+    {
+      "v": 1,
+      "run": "practice-recovery-20261217011207",
+      "stage": 1,
+      "seq": 15,
+      "id": "ev15",
+      "source": "events.jsonl#15",
+      "actor": "relay",
+      "scope": "garden",
+      "atMs": 4911,
+      "kind": "transfer",
+      "oldOwner": "forge",
+      "newOwner": "revive",
+      "revokedEpoch": 1,
+      "nextEpoch": 2,
+      "checkpointRef": "ev08",
+      "reason": "Forge reported a blocker. The work must be transferred. Revive continues from f06e2c1."
+    },
+    {
+      "v": 1,
+      "run": "practice-recovery-20261217011207",
+      "stage": 1,
+      "seq": 16,
+      "id": "ev16",
+      "source": "events.jsonl#16",
+      "actor": "relay",
+      "scope": "garden",
+      "atMs": 4925,
+      "kind": "assignment",
+      "specId": "garden-s1",
+      "epoch": 2,
+      "owner": "revive",
+      "recipients": [
+        "forge",
+        "redteam",
+        "revive"
+      ],
+      "partCount": 3,
+      "parts": [
+        1,
+        2,
+        3
+      ],
+      "clauses": [
+        "R05",
+        "R06",
+        "R07"
+      ],
+      "baseRevision": "f06e2c14a987a4fd606f812f3daf805549223836"
+    },
+    {
+      "v": 1,
+      "run": "practice-recovery-20261217011207",
+      "stage": 1,
+      "seq": 17,
+      "id": "ev17",
+      "source": "events.jsonl#17",
+      "actor": "forge",
+      "scope": "garden",
+      "atMs": 4930,
+      "title": "Handoff acknowledged",
+      "kind": "ack",
+      "specId": "garden-s1",
+      "epoch": 2,
+      "owner": "revive",
+      "recipients": [
+        "relay"
+      ],
+      "partCount": 3,
+      "parts": [
+        1,
+        2,
+        3
+      ],
+      "clauses": [
+        "R05",
+        "R06",
+        "R07"
+      ],
+      "baseRevision": "f06e2c14a987a4fd606f812f3daf805549223836"
+    },
+    {
+      "v": 1,
+      "run": "practice-recovery-20261217011207",
+      "stage": 1,
+      "seq": 18,
+      "id": "ev18",
+      "source": "events.jsonl#18",
+      "actor": "redteam",
+      "scope": "garden",
+      "atMs": 4934,
+      "title": "Handoff acknowledged",
+      "kind": "ack",
+      "specId": "garden-s1",
+      "epoch": 2,
+      "owner": "revive",
+      "recipients": [
+        "relay"
+      ],
+      "partCount": 3,
+      "parts": [
+        1,
+        2,
+        3
+      ],
+      "clauses": [
+        "R05",
+        "R06",
+        "R07"
+      ],
+      "baseRevision": "f06e2c14a987a4fd606f812f3daf805549223836"
+    },
+    {
+      "v": 1,
+      "run": "practice-recovery-20261217011207",
+      "stage": 1,
+      "seq": 19,
+      "id": "ev19",
+      "source": "events.jsonl#19",
+      "actor": "revive",
+      "scope": "garden",
+      "atMs": 4940,
+      "title": "Handoff acknowledged",
+      "kind": "ack",
+      "specId": "garden-s1",
+      "epoch": 2,
+      "owner": "revive",
+      "recipients": [
+        "relay"
+      ],
+      "partCount": 3,
+      "parts": [
+        1,
+        2,
+        3
+      ],
+      "clauses": [
+        "R05",
+        "R06",
+        "R07"
+      ],
+      "baseRevision": "f06e2c14a987a4fd606f812f3daf805549223836"
+    },
+    {
+      "v": 1,
+      "run": "practice-recovery-20261217011207",
+      "stage": 1,
+      "seq": 20,
+      "id": "ev20",
+      "source": "events.jsonl#20",
+      "actor": "revive",
+      "scope": "garden",
+      "atMs": 5901,
+      "excerpt": "Scripted writer applied the prepared \"working\" build.",
+      "kind": "candidate",
+      "epoch": 2,
+      "phase": "submitted",
+      "revision": "0812ca7f8cc6d8f382d5f54961a34b3c0aebcd69",
+      "authors": [
+        "revive"
+      ],
+      "clauses": [
+        "R05",
+        "R06",
+        "R07"
+      ]
+    },
+    {
+      "v": 1,
+      "run": "practice-recovery-20261217011207",
+      "stage": 1,
+      "seq": 21,
+      "id": "ev21",
+      "source": "events.jsonl#21",
+      "actor": "relay",
+      "scope": "garden",
+      "atMs": 6607,
+      "title": "Build integrated",
+      "excerpt": "Relay merged 0812ca7. Earlier results do not carry over to this revision.",
+      "kind": "candidate",
+      "epoch": 2,
+      "phase": "integrated",
+      "revision": "84e85a002c4d340bea3198ac0e876fcc24a9d07e",
+      "authors": [
+        "revive"
+      ],
+      "clauses": [
+        "R05",
+        "R06",
+        "R07"
+      ]
+    },
+    {
+      "v": 1,
+      "run": "practice-recovery-20261217011207",
+      "stage": 1,
+      "seq": 22,
+      "id": "ev22",
+      "source": "events.jsonl#22",
+      "actor": "redteam",
+      "scope": "garden",
+      "atMs": 7180,
+      "title": "R05 passed",
+      "kind": "check",
+      "epoch": 2,
+      "specId": "garden-s1",
+      "clause": "R05",
+      "revision": "84e85a002c4d340bea3198ac0e876fcc24a9d07e",
+      "method": "Plant a sprout called Pip, then read the name on the pot",
+      "expected": "Pip",
+      "observed": "Pip",
+      "result": "pass",
+      "evidenceRef": "evidence/ev22.txt"
+    },
+    {
+      "v": 1,
+      "run": "practice-recovery-20261217011207",
+      "stage": 1,
+      "seq": 23,
+      "id": "ev23",
+      "source": "events.jsonl#23",
+      "actor": "redteam",
+      "scope": "garden",
+      "atMs": 7992,
+      "title": "R06 passed",
+      "kind": "check",
+      "epoch": 2,
+      "specId": "garden-s1",
+      "clause": "R06",
+      "revision": "84e85a002c4d340bea3198ac0e876fcc24a9d07e",
+      "method": "Plant Pip, water once, then read the water count",
+      "expected": "1",
+      "observed": "1",
+      "result": "pass",
+      "evidenceRef": "evidence/ev23.txt"
+    },
+    {
+      "v": 1,
+      "run": "practice-recovery-20261217011207",
+      "stage": 1,
+      "seq": 24,
+      "id": "ev24",
+      "source": "events.jsonl#24",
+      "actor": "redteam",
+      "scope": "garden",
+      "atMs": 8660,
+      "title": "R07 passed",
+      "kind": "check",
+      "epoch": 2,
+      "specId": "garden-s1",
+      "clause": "R07",
+      "revision": "84e85a002c4d340bea3198ac0e876fcc24a9d07e",
+      "method": "Plant Pip, start the game again as a new process, then read the name on the pot",
+      "expected": "Pip",
+      "observed": "Pip",
+      "result": "pass",
+      "evidenceRef": "evidence/ev24.txt"
+    },
+    {
+      "v": 1,
+      "run": "practice-recovery-20261217011207",
+      "stage": 1,
+      "seq": 25,
+      "id": "ev25",
+      "source": "events.jsonl#25",
+      "actor": "redteam",
+      "scope": "garden",
+      "atMs": 9365,
+      "title": "clean-start passed",
+      "kind": "check",
+      "epoch": 2,
+      "specId": "garden-s1",
+      "suite": "clean-start",
+      "revision": "84e85a002c4d340bea3198ac0e876fcc24a9d07e",
+      "method": "Clone the revision into an empty folder and start it",
+      "expected": "exit 0",
+      "observed": "exit 0",
+      "result": "pass",
+      "evidenceRef": "evidence/ev25.txt"
+    },
+    {
+      "v": 1,
+      "run": "practice-recovery-20261217011207",
+      "stage": 1,
+      "seq": 26,
+      "id": "ev26",
+      "source": "events.jsonl#26",
+      "actor": "redteam",
+      "scope": "garden",
+      "atMs": 10693,
+      "title": "cumulative passed",
+      "kind": "check",
+      "epoch": 2,
+      "specId": "garden-s1",
+      "suite": "cumulative",
+      "revision": "84e85a002c4d340bea3198ac0e876fcc24a9d07e",
+      "method": "Repeat every clause check in one fresh clone",
+      "expected": "exit 0",
+      "observed": "exit 0",
+      "result": "pass",
+      "evidenceRef": "evidence/ev26.txt"
+    },
+    {
+      "v": 1,
+      "run": "practice-recovery-20261217011207",
+      "stage": 1,
+      "seq": 27,
+      "id": "ev27",
+      "source": "events.jsonl#27",
+      "actor": "relay",
+      "scope": "garden",
+      "atMs": 10695,
+      "kind": "close",
+      "revision": "84e85a002c4d340bea3198ac0e876fcc24a9d07e",
+      "verdict": "released",
+      "supports": [
+        "ev17",
+        "ev18",
+        "ev19",
+        "ev06",
+        "ev21",
+        "ev22",
+        "ev07",
+        "ev23",
+        "ev24",
+        "ev25",
+        "ev26"
+      ],
+      "outstanding": []
+    }
+  ]
+}

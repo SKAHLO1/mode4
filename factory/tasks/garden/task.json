@@ -1,0 +1,10 @@
+{
+  "title": "Pocket Garden, practice run",
+  "question": "Will Pip the sprout still be here after a restart?",
+  "scene": { "kind": "pocket-garden", "clause": "R07" },
+  "scope": "garden",
+  "specId": "garden-s1",
+  "exclusions": { "Background": "It sets the scene and asks for nothing" },
+  "start": ["garden.mjs", "help"],
+  "homeVariable": "GARDEN_HOME"
+}

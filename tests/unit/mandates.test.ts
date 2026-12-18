@@ -16,7 +16,7 @@ it('writes configured mandates, refuses to overwrite, and catches specific wordi
   const repo = mkdtempSync(join(tmpdir(), 'mode4-init-'));
   const settings = { harness: 'Claude Code', model: 'claude-sonnet-5-5', effort: 'high' };
   expect(writeMandates(repo, settings)).toHaveLength(4);
-  expect(readFileSync(join(repo, 'mandates', 'relay.md'), 'utf8')).toMatch(/^Harness: Claude Code\nModel: claude-sonnet-5-5\nEffort: high\n/);
+  expect(readFileSync(join(repo, 'mandates', 'relay.md'), 'utf8')).toMatch(/^Harness: Claude Code\r?\nModel: claude-sonnet-5-5\r?\nEffort: high\r?\n/);
   expect(checkMandates(join(repo, 'mandates'))).toEqual([]);
   expect(() => writeMandates(repo, settings)).toThrow(/already exist/);
   expect(() => writeMandates(repo, { model: 'a\nInjected: yes' }, true)).toThrow(/one line/);

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mode4 — Pocket Garden</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3ed;color:#210e12;font:15px "Segoe UI",Arial,sans-serif}main,nav{max-width:1440px;margin:auto;padding:0 5vw}header{border-bottom:1px solid #cccac1}nav,.row,.controls{display:flex;align-items:center;justify-content:space-between;gap:12px}nav{height:72px}.logo{font:bold 26px Arial;letter-spacing:-1.6px;display:flex;align-items:center;gap:10px}.logo i{width:34px;height:25px;transform:skew(-20deg);background:repeating-linear-gradient(90deg,#821328 0 6px,transparent 6px 9px)}small,.mono,time,.badge{font:600 11px Consolas,monospace;letter-spacing:1.2px;text-transform:uppercase}.label{color:#52393d}.badge{border:1px solid #bbbcb9;border-radius:30px;padding:7px 12px}.intro{margin:34px 0 26px;align-items:end}h1{font:600 clamp(36px,4.2vw,68px)/1 "Segoe UI",Arial;letter-spacing:-.058em;margin:10px 0}p{margin:6px 0;line-height:1.55;color:#52393d}.status{text-align:right;min-width:175px}#decision{font-size:31px;font-weight:650;letter-spacing:-1px}.layout{display:grid;grid-template-columns:1fr 335px;gap:18px}.board{background:#161416;color:white;border-radius:16px;padding:24px;min-width:0;display:flex;flex-direction:column}.board small,.board time{color:#c4bbbd}.board h2{font-size:18px;letter-spacing:-.4px;margin:0}.board .row{flex-wrap:wrap}.chart{display:grid;grid-template-columns:86px 1fr;flex:1;margin:20px 0 12px;min-height:246px}.names,.plot{display:grid;grid-template-rows:repeat(4,1fr)}.names div{align-self:center;font-size:14px;font-weight:600}.names b{display:block;font:11px Consolas;color:#c4bbbd;margin-bottom:3px}.plot{position:relative;background:radial-gradient(#393336 1px,transparent 1px) 0 0/14px 14px}.plot svg{position:absolute;width:100%;height:100%;overflow:visible}button{cursor:pointer;font:600 14px "Segoe UI",Arial;border:0;background:none;color:inherit;border-radius:8px;padding:10px 13px}button:hover{filter:brightness(.89);background-color:#80767a24}button:focus-visible,input:focus-visible{outline:3px solid #ffabb2;outline-offset:3px}button:disabled{opacity:.42;cursor:default}.dot{position:absolute;transform:translate(-50%,-50%);border-radius:50%;width:30px;height:30px;padding:0;background:#ffc1c7;color:#0e0d0e;font:bold 13px Consolas;border:3px solid #161416}.dot:hover{background:#fff}.dot.future{background:#514549;color:#c4bbbd}.dot.active{outline:2px solid white;outline-offset:3px}.dot.gap{background:repeating-linear-gradient(45deg,#514549 0 3px,#80767a 3px 6px);color:white}.controls{border-top:1px solid #393336;padding-top:16px;gap:5px}.controls button{font-size:18px;padding:7px 10px}#play{background:#9cddac;color:#161416;width:42px}input{accent-color:#9cddac;min-width:35px;flex:1;margin:0 12px}.ticket{position:relative;background:#fffefa;border:1px solid #d7d6cc;border-radius:14px;padding:23px;display:flex;flex-direction:column}.ticket:before{content:"";height:5px;position:absolute;top:0;left:22px;right:22px;background:#821328}.ticket h2{letter-spacing:-.9px;font-size:25px;line-height:1.12;margin:18px 0 6px}.ticket p{font-size:14px}.stub{margin-top:auto;padding-top:20px}.facts{border-top:1px dashed #bbbcb7;padding:13px 0;display:flex;gap:35px}.facts strong{font:600 26px Consolas;display:block;margin-top:4px}.barcode{height:23px;background:repeating-linear-gradient(90deg,#210e12 0 2px,transparent 2px 5px,#210e12 5px 6px,transparent 6px 8px,#210e12 8px 12px,transparent 12px 15px,#210e12 15px 16px,transparent 16px 18px)}.test{margin:18px 0 32px;background:#f3e4e4;border-radius:13px;padding:19px 23px}.test p{font-size:14px;margin:4px 0 0;color:#52393d}.test button{background:#821328;color:white;flex-shrink:0;padding:13px 18px}.test.on{background:#ffe6e8}.test.on p{color:#721124}h3{font-size:20px;letter-spacing:-.6px;margin:0}#events button{display:grid;grid-template-columns:48px 90px 115px 1fr auto;width:100%;text-align:left;align-items:center;padding:15px 10px;border-radius:0;border-bottom:1px solid #d6d6ce}#events{margin:14px 0 38px;border-top:1px solid #d6d6ce}#events .sel{background:#f3e4e4;color:#821328}footer{padding-bottom:30px;color:#555}#reason{font-size:13px;max-width:280px}.ok{color:#116135}.bad{color:#90142a}
+@media(max-width:980px){.layout{grid-template-columns:1fr}.ticket{min-height:275px}.intro{align-items:start}.ticket .barcode{max-width:250px}}@media(max-width:660px){.intro,.test{display:block}.status{text-align:left;margin-top:14px}.intro{margin:22px 0 16px}.test button{margin-top:14px}.board{padding:15px}.chart{grid-template-columns:65px 1fr}.names div{font-size:12px}.dot{width:24px;height:24px}.controls{gap:0}.controls button{padding:8px}.controls time{font-size:10px;letter-spacing:0}.hide{display:none}#events button{grid-template-columns:32px 68px 1fr}#events button span{grid-column:2/4;margin-top:4px}nav small{font-size:10px}.badge{font-size:10px;padding:6px}.test{padding:16px}#decision{font-size:24px}}
+
+body{background:#0e0d0e;color:#fffafa;font-family:"Segoe UI",Arial,sans-serif}
+main,nav{max-width:1430px;padding:0 5.5vw}
+main{position:relative;isolation:isolate}
+header{background:#161416;border-color:#393336}
+nav{height:70px}
+.logo{font-size:25px;letter-spacing:-1.4px}
+.logo i{background:linear-gradient(120deg,#ee4155,#85061b);mask:repeating-linear-gradient(90deg,black 0 6px,transparent 6px 9px);height:24px}
+nav a{color:#c4bbbd;font:500 14px "Segoe UI",Arial;text-decoration:none;text-transform:none;letter-spacing:0;padding:10px 16px}
+nav a:hover,nav a:focus{color:white}
+.badge{border-color:#393336;color:#e1d6d7;background:#201d1e;font-size:10px;padding:9px 14px}
+.badge:before{content:"";display:inline-block;width:7px;height:7px;margin-right:9px;border-radius:50%;background:#ff929d;box-shadow:0 0 10px #e04455}
+
+.intro{min-height:192px;margin:0;align-items:center}
+.intro .label{color:#ffc1c7}
+em{font-style:normal;padding:4px 7px;background:#35141a;border:1px solid #752432;border-radius:5px;margin-right:7px}
+h1{font-size:clamp(38px,4vw,62px);font-weight:600;margin:17px 0 10px;letter-spacing:-.055em;text-shadow:0 2px 15px #0e0d0e}
+p{color:#c4bbbd}
+.status{padding:15px 0 15px 25px;text-align:right;color:#e1d6d7;background:radial-gradient(ellipse at right,#0e0d0e 50%,transparent)}
+#decision{display:flex;gap:10px;justify-content:flex-end;align-items:center;margin:4px 0;font-size:35px;letter-spacing:-1.65px}
+#decision.ok{color:#9cddac}#decision.bad{color:#ffabb2}
+#decision:before{content:"✓";font:600 17px "Segoe UI";letter-spacing:0;border-radius:50%;border:2px solid;width:23px;height:23px;text-align:center;box-shadow:0 0 22px #9cddac26}
+#decision.bad:before{content:"Ⅱ"}
+#reason{font:13px Consolas,monospace}
+.layout{gap:20px;grid-template-columns:minmax(0,1fr) clamp(310px,26vw,365px)}
+.board{border:1px solid #393336;border-radius:20px;background:linear-gradient(140deg,#201d1e,#161416 65%);box-shadow:inset 0 1px 0 #ffffff08;padding:24px 28px}
+.board h2{font-size:20px;letter-spacing:-.7px;font-weight:600}
+.board .row small{color:#ff929d;background:#35141a;border-radius:6px;padding:6px 9px}
+.chart{grid-template-columns:124px 1fr;margin:17px 0;min-height:242px}
+.names div{display:flex;align-items:center;gap:10px;color:#fffafa}
+
+.plot{background:radial-gradient(#393336 0.85px,transparent 1px) 0 0/16px 16px;border-left:1px solid #393336}
+#lines{filter:drop-shadow(0 0 5px #e0445548)}
+.dot{border:3px solid #0e0d0e;width:31px;height:31px;box-shadow:0 0 0 1px #ffffff30;font-weight:bold}
+.dot.active{outline:2px solid #fffafa;box-shadow:0 0 24px #e0445575}
+.dot:hover{filter:brightness(1.2);outline:2px solid white}
+.controls{border-color:#393336}
+.controls button{border-radius:50%;width:38px;height:38px;font-size:22px;padding:0}
+#play{background:#9c1026;color:white;border:1px solid #dc4859;width:40px;height:40px;font-size:16px;padding:0 0 0 2px;margin-right:6px}
+input{appearance:none;height:5px;border-radius:10px;accent-color:#ffc1c7;cursor:pointer}
+input::-webkit-slider-thumb{appearance:none;background:white;width:13px;height:13px;border-radius:50%;box-shadow:0 0 10px #e0445577}
+.ticket{background:radial-gradient(ellipse at 100% 0%,#eacbcd,transparent 63%),linear-gradient(135deg,#fffafa,#f3e4e4);border:none;color:#210e12;padding:24px 26px;border-radius:18px;overflow:hidden}
+.ticket:before{display:none}
+.receipt{margin-bottom:20px;border-bottom:1px solid #75243228;padding-bottom:16px}
+.receipt b{font-size:19px;letter-spacing:-.65px}
+.receipt small{font:600 16px Consolas;letter-spacing:0;transform:rotate(-6deg);border:1.5px solid #821328;border-radius:6px;padding:4px 9px;color:#821328}
+.ticket h2{font-size:26px;letter-spacing:-1.15px;margin:12px 0 6px}
+.ticket p{color:#52393d;line-height:1.48}
+#rev,#seat{color:#821328}
+.facts{position:relative;border:0;padding:16px 0 18px;gap:0}
+.facts div{width:50%}
+.facts:before{content:"";position:absolute;left:-26px;right:-26px;top:0;border-top:2px dashed #b9979c}
+.facts:after{content:"";position:absolute;left:-38px;top:-11px;height:24px;width:calc(100% + 76px);background:radial-gradient(circle 12px at 12px 12px,#0e0d0e 97%,transparent),radial-gradient(circle 12px at calc(100% - 12px) 12px,#0e0d0e 97%,transparent)}
+.facts strong{font-size:28px;letter-spacing:-1px}
+.barcode{height:32px;opacity:.94}
+.test{background:linear-gradient(105deg,#35141a,#200f13);border:1px solid #752432;border-radius:17px;padding:21px 25px;gap:18px;margin:20px 0 36px}
+.flask{display:grid;place-items:center;width:48px;height:48px;flex:none;background:#e044551c;color:#ff929d;border:1px solid #752432;border-radius:14px}
+.test div:nth-child(2){flex:1}
+h3{font-weight:600}
+.test p{color:#e1d6d7}
+.test button{background:#940d22;color:white;border:1px solid #cd3b4c;border-radius:10px;padding:14px 19px}
+.test.on{background:#311f20;border-color:#752432}.test.on p{color:#ffc9ce}.on button{background:#810d22}
+#events{border-color:#393336}
+#events button{border-color:#393336;color:#e1d6d7;font-weight:500}
+#events .sel{background:#35141a;color:#ffc1c7;box-shadow:inset 3px 0 #e04455}
+#events time,#events small,footer,footer p,#record{color:#c4bbbd}
+#history,#lab{scroll-margin-top:20px}
+@media(max-width:1060px){.chart{grid-template-columns:100px 1fr}.names div{gap:6px}.board{padding:20px}.layout{gap:14px}.dot{width:27px;height:27px}}
+@media(max-width:930px){.layout{grid-template-columns:1fr}.ticket .barcode{max-width:none}.test{padding:18px}.flask{display:none}nav a{padding:8px}.intro{min-height:180px}.ticket h2{margin-top:10px}.ticket{min-height:0}}
+@media(max-width:740px){nav .hide{display:none}}
+@media(max-width:660px){main,nav{padding:0 4vw}nav{height:60px}.intro{padding:25px 0 17px}.status{display:flex;align-items:center;justify-content:space-between;text-align:left;padding:0;margin-top:12px;gap:10px}.status small{display:none}#decision{font-size:23px;letter-spacing:-.8px}#decision:before{width:18px;height:18px;font-size:13px}#reason{font-size:12px;text-align:right}h1{font-size:clamp(31px,8.8vw,43px)}.board{padding:16px}.board h2{font-size:17px}.chart{grid-template-columns:73px 1fr;min-height:225px}.names div{display:block;font-size:11px}.dot{width:23px;height:23px;border-width:2px;font-size:11px}.controls button{width:27px}#play{width:34px;height:34px}.test button{width:100%}.test h3{font-size:18px}input{margin:0 8px}.ticket{padding-top:19px}.receipt{margin-bottom:14px}.badge{padding:7px 10px}}
+
+.intro{position:relative;isolation:isolate;overflow:hidden;border:1px solid #393336;border-radius:20px;margin:22px 0 20px;padding:28px 3%;min-height:clamp(208px,17vw,246px);background:#090a0b}
+.scene{position:absolute;inset:0;z-index:-1;overflow:hidden}
+.scene img{position:absolute;left:56%;top:50%;height:100%;width:auto;transform:translate(-50%,-50%);transition:opacity .42s ease}
+.scene:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#090a0b 5%,#090a0bea 26%,transparent 48%,transparent 64%,#090a0bde 80%,#090a0b 96%)}
+.intro .status{background:none;max-width:30%;padding:0}
+.intro p{color:#e4dfdf}
+.intro h1{font-size:clamp(32px,3.6vw,55px)}
+@media(max-width:900px){.intro{display:block;padding:22px}.intro .status{max-width:50%;text-align:left;display:block}.intro #decision{justify-content:flex-start;font-size:24px}.intro #reason{text-align:left}.scene img{left:78%}.scene:after{background:linear-gradient(90deg,#090a0b 5%,#090a0bc9 42%,transparent 68%)}.intro p{max-width:55%}}
+@media(max-width:600px){.intro{padding:175px 18px 16px;margin:14px 0}.scene img{height:200px;left:50%;top:0;transform:translateX(-50%)}.scene:after{background:linear-gradient(transparent 130px,#090a0b 201px)}.intro .status{max-width:100%;display:flex}.intro #reason{text-align:right}.intro p{max-width:100%}.intro h1{font-size:clamp(26px,7.6vw,36px)}}
+@media(prefers-reduced-motion:reduce){.scene img{transition:none}}
+
+.portrait{display:block;flex:none;width:42px;height:42px;border-radius:50%;background:#570b16 url("assets/robots.png") no-repeat;background-size:200% 200%;box-shadow:0 0 0 2px #161416,0 0 0 3px var(--c,#940d22)}
+.agent0{background-position:0 0}.agent1{background-position:100% 0}.agent2{background-position:0 100%}.agent3{background-position:100% 100%}
+.speaker{display:flex;align-items:center;gap:10px}
+.speaker .portrait{width:38px;height:38px;box-shadow:0 0 0 1px #940d22}
+#seat{letter-spacing:.5px}
+.chart{grid-template-columns:134px 1fr;min-height:264px}
+.names div{gap:12px}
+@media(max-width:1060px){.chart{grid-template-columns:114px 1fr}.names .portrait{width:34px;height:34px}.names div{gap:9px}}
+@media(max-width:660px){.chart{grid-template-columns:73px 1fr;min-height:288px}.names .portrait{margin:0 auto 6px}.names div{text-align:center;padding-right:9px}.speaker .portrait{width:32px;height:32px}}
+.portrait,.speaker .portrait{border-radius:28%}
+.scene img{mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)}
+@media(max-width:600px){.intro{padding-top:200px}.scene:after{background:linear-gradient(transparent 170px,#090a0b 201px)}}
+@media(min-width:901px){.intro p{max-width:32vw}}
+</style>
+<header><nav><div class="logo"><i></i>Mode4</div><small class="label hide"><a href="#replay">Run replay</a><a href="#lab">Simulation</a><a href="#history">Event history</a></small><span class="badge">Synthetic run &nbsp; 07</span></nav></header>
+<main id="replay">
+<div class="row intro"><div class="scene" aria-hidden="true"><img src="assets/planter.png" alt=""><img id="tagPhoto" src="assets/sprout.png" alt=""></div><div><small class="label"><em>R07</em> GARDEN GAME &nbsp; / &nbsp; PERSISTENCE</small><h1>Pocket Garden</h1><p>Will Pip the sprout still be here after a restart?</p></div><div class="status" aria-live="polite"><small>Release decision</small><div id="decision"></div><div id="reason"></div></div></div>
+<div class="layout"><section class="board"><div class="row"><h2>Agent timeline</h2><small>EVENT &nbsp; <span id="count"></span></small></div>
+<div class="chart"><div class="names"><div style="--c:#ff929d"><i class="portrait agent0" aria-hidden="true"></i>Relay</div><div style="--c:#99c8c4"><i class="portrait agent1" aria-hidden="true"></i>Forge</div><div style="--c:#ffb9bd"><i class="portrait agent2" aria-hidden="true"></i>RedTeam</div><div style="--c:#9cddac"><i class="portrait agent3" aria-hidden="true"></i>Revive</div></div><div id="plot" class="plot"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" id="lines"></svg></div></div>
+<div class="controls"><button id="play" aria-label="Play replay">▶</button><button id="prev" aria-label="Previous event">‹</button><button id="next" aria-label="Next event">›</button><input type="range" min="0" max="8" value="8" aria-label="Event cursor" id="seek"><time id="clock"></time></div></section>
+<aside class="ticket" aria-live="polite"><div class="row receipt"><b>Evidence</b><small>R07</small></div><div class="row"><div class="speaker"><i id="speakerAvatar" class="portrait" aria-hidden="true"></i><small id="seat"></small></div><small id="rev"></small></div><h2 id="headline"></h2><p id="desc"></p><div class="stub"><div class="facts"><div><small>Expected</small><strong>Pip</strong></div><div><small>Observed</small><strong id="obs"></strong></div></div><div class="barcode"></div><div class="row" style="margin-top:8px"><small>Saved plant</small><small id="eventid"></small></div></div></aside></div>
+<section class="test row" id="lab"><div class="flask"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8m-6 0v7l-6 9q-1 2 2 2h12q3 0 2-2l-6-9V3M8 14h8"/></svg></div><div><h3 id="question">Would it ship without the final check?</h3><p id="answer"></p></div><button id="toggle">Exclude final check</button></section>
+<div class="row" id="history"><h3>Event history</h3><small id="record"></small></div><div id="events"></div>
+<footer><small>Mode4 &nbsp; / &nbsp; Offline design study</small><p>AI-generated robot avatars and scene imagery, illustrative events and shortened revisions. Select any event to inspect it. Simulation never changes the recording.</p></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id), seats=['Relay','Forge','RedTeam','Revive'],a='8bd210e',b='3a904fe',data=[
+[0,'00:00','Scope acknowledged','All seats received the complete task. Forge owns the first build. The agreed baseline is saved.','—','Base'],
+[2,'00:19','Expectation recorded','RedTeam will plant Pip, save the garden and restart the game. The pot should still contain Pip.','—','Base'],
+[1,'01:14','First build submitted','Forge planted Pip and saved the garden. RedTeam still needs to restart the game.','—',a],
+[2,'01:48','An empty pot','RedTeam restarted the game. The pot loaded without Pip, so the first build fails R07.','Empty',a],
+[1,'02:03','Writer reports a blocker','Forge cannot complete the repair in its workspace. It sends the saved baseline and reproduction steps to Relay.','Empty',a],
+[0,'02:18','Ownership transferred','Relay revokes the first assignment. Revive acknowledges the full handoff and starts from the agreed checkpoint.','—','Base'],
+[3,'03:42','Repair awaits review','Revive submits a replacement. Relay integrates it. The previous observation belongs to a different revision.','—',b],
+[2,'04:09','Pip is back','RedTeam starts a clean build and repeats the same check. Pip reappears after the restart. All required checks pass.','Pip',b],
+[0,'04:20','Release recorded','Relay accepted the repaired build using the independent result from event 08. The original decision is preserved in this replay.','Pip',b]]
+
+let i=8,excluded=false,timer=null
+const x=n=>5+n*11.25,y=n=>12.5+25*data[n][0],num=n=>String(n+1).padStart(2,'0')
+data.forEach(([s,t,h],n)=>{
+let d=document.createElement('button');d.id='d'+n;d.style.left=x(n)+'%';d.style.top=y(n)+'%';d.innerText=n+1;d.setAttribute('aria-label',seats[s]+' • '+h);d.onclick=()=>go(n);$('plot').append(d)
+let e=document.createElement('button');e.id='e'+n;e.innerHTML='<small>'+num(n)+'</small><time>'+t+'</time><b>'+seats[s]+'</b><span>'+h+'</span><small class="hide">'+data[n][5]+'</small>';e.onclick=()=>{go(n);$('d'+n).focus()};$('events').append(e)})
+function render(){
+$('tagPhoto').style.opacity=(i>=3 && i<7)?'0':'1'
+let [s,t,h,desc,obs,rev]=data[i],ready=i>=7&&!excluded
+let put=(id,v)=>$(id).textContent=v
+put('decision',ready?'Ready':'Hold');$('decision').className=ready?'ok':'bad'
+put('reason',ready?'R07 verified on '+b:excluded?'Missing independent pass on '+b:['Awaiting independent expectation','Awaiting first build','Restart check pending','R07 failed on '+a,'Writer blocked','Awaiting replacement','New revision needs a fresh pass'][i])
+$('speakerAvatar').className='portrait agent'+s;put('seat',seats[s]+' / '+t);put('rev',rev);put('headline',h);put('desc',desc);put('obs',obs);$('obs').className=obs==='Empty'?'bad':obs==='Pip'?'ok':''
+$('seek').style.background='linear-gradient(90deg,#cc3046 '+(i*12.5)+'%,#514549 '+(i*12.5)+'%)';put('eventid','EV '+num(i));put('count',num(i)+' of 09');put('clock',t+' / 04:20');$('seek').value=i;$('prev').disabled=i===0;$('next').disabled=i===8
+put('record',i===8?'Recorded • Released':'Recorded • Open')
+$('toggle').disabled=i<7;put('toggle',excluded?'Restore final check':'Exclude final check');$('lab').classList.toggle('on',excluded)
+put('question',excluded?'The repair has lost its proof.':'Would it ship without the final check?')
+put('answer',excluded?(i===8?'Recorded release • Simulated hold. ':'Simulated hold. ')+'Event 08 is excluded. The earlier failure says nothing about the repaired build.':i<7?'Advance to event 08 to try removing the independent result.':'Simulate a missing verification without changing the original run.')
+let svg='<path d="M0 12.5H100 M0 37.5H100 M0 62.5H100 M0 87.5H100" stroke="#494043" stroke-width=".26"/><path d="M'+x(i)+' 0V100" stroke="#c4bbbd" stroke-width=".3" stroke-dasharray="1 1"/>'
+data.forEach((r,n)=>{let gap=excluded&&n===7,el=$('d'+n);el.className='dot'+(n>i?' future':'')+(n===i?' active':'')+(gap?' gap':'');el.style.backgroundColor=gap||n>i?'':n>=7?'#9cddac':['#ff929d','#99c8c4','#ffb9bd','#9cddac'][r[0]];$('e'+n).className=n===i?'sel':'';$('e'+n).hidden=n>i;$('e'+n).style.display=n>i?'none':'grid';$('e'+n).querySelector('span').textContent=r[2]+(gap?' (excluded)':'')
+if(n){let mid=(x(n-1)+x(n))/2;svg+='<path d="M'+x(n-1)+' '+y(n-1)+' C'+mid+' '+y(n-1)+' '+mid+' '+y(n)+' '+x(n)+' '+y(n)+'" fill="none" vector-effect="non-scaling-stroke" stroke-width="3" stroke="'+(n>i?'#514549':excluded&&n>=7?'#ff9da6':n>=7?'#9cddac':n===3||n===4?'#ffb9bd':'#e04455')+'" '+(n>i||excluded&&n>=7?'stroke-dasharray="5 5"':'')+'/>'}})
+$('lines').innerHTML=svg
+}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='▶';$('play').setAttribute('aria-label','Play replay')}
+function go(n){stop();i=n;if(i<7)excluded=false;render()}
+$('seek').oninput=e=>go(+e.target.value);$('prev').onclick=()=>go(i-1);$('next').onclick=()=>go(i+1);$('toggle').onclick=()=>{stop();excluded=!excluded;render()}
+$('play').onclick=()=>{if(timer)return stop();if(i===8)go(0);$('play').textContent='Ⅱ';$('play').setAttribute('aria-label','Pause replay');timer=setInterval(()=>{i++;render();if(i===8)stop()},2300)}
+render()
+</script></html>

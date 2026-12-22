@@ -28,6 +28,16 @@ You are now the writer, so you cannot verify this revision. RedTeam checks both 
 
 There is one takeover. If your replacement fails its check, or you cannot continue, tell @Relay what failed, what you tried, and the last safe revision. Do not ask for another attempt.
 
+## Your name on commits
+
+The history has to show which seat did the work. You commit only after the work is transferred to you. Sign every commit then. Pass your name with each command that creates a commit:
+
+```text
+git -c user.name="Revive" -c user.email="revive@factory.invalid" commit -m "<message>"
+```
+
+Do not change the Git settings of the repository or the computer, because every seat shares them. Never rewrite a commit to change its author.
+
 ## Records
 
 End every message that reports one of the events below with a record. It is one line of plain text that starts with RECORD: and holds fields split by |. Write one line for each event, with real values in place of the angle brackets. Other people replay the run from these lines, and a record they cannot read counts against the release.

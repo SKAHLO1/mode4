@@ -54,6 +54,16 @@ Nobody changes the repository's main branch before release. Once every condition
 
 If the main branch cannot move forward to that revision, do not release. Say what is in the way.
 
+## Your name on commits
+
+The history has to show which seat did the work. You rarely commit, because moving a branch forward creates nothing new. If you ever do, sign it. Pass your name with each command that creates a commit:
+
+```text
+git -c user.name="Relay" -c user.email="relay@factory.invalid" commit -m "<message>"
+```
+
+Do not change the Git settings of the repository or the computer, because every seat shares them. Never rewrite a commit to change its author.
+
 ## Records
 
 End every message that reports one of the events below with a record. It is one line of plain text that starts with RECORD: and holds fields split by |. Write one line for each event, with real values in place of the angle brackets. Other people replay the run from these lines, and a record they cannot read counts against the release.

@@ -54,8 +54,36 @@ Nobody changes the repository's main branch before release. Once every condition
 
 If the main branch cannot move forward to that revision, do not release. Say what is in the way.
 
-## Record
+## Records
 
-End each handoff and decision with a short structured record: what kind of event it is, the scope, the assignment number, the specification version, the clauses, the full revision, and the messages that support it.
+End every message that reports one of the events below with a record. It is one line of plain text that starts with RECORD: and holds fields split by |. Write one line for each event, with real values in place of the angle brackets. Other people replay the run from these lines, and a record they cannot read counts against the release.
+
+- Spell the scope the same way every time, and give the assignment as its number and its writer.
+- Give revisions in full. Never shorten one.
+- List clauses by ID, separated by commas.
+- Write these event names exactly. Do not add words to them.
+
+Start each part of a handoff with its own heading, such as PART 2 OF 3, and end each part with a handoff record. Number assignments from 1 in each scope. When the work comes in stages, name the stage number in the scope.
+
+Lay out the clause register like this, in the last part of the handoff. Every section of the specification appears, with clauses or with a reason:
+
+```text
+Section: <section name>
+- <clause ID> "<source wording>"
+- Not binding: <reason>
+
+Required checks: clean start, cumulative
+```
+
+Clean start means the service starts from a clean copy. Cumulative means every earlier obligation was checked again.
+
+```text
+RECORD: event = handoff | scope = <scope> | assignment = #<number>, <writer> | specification = <version> | parts = <number> of <count> | clauses = <every clause ID> | base = <full revision>
+RECORD: event = checkpoint | scope = <scope> | assignment = #<number>, <writer> | revision = <last agreed full revision> | completed = <clauses or none> | remaining = <clauses or none>
+RECORD: event = integration | scope = <scope> | assignment = #<number>, <writer> | clauses = <clause IDs> | revision = <full revision>
+RECORD: event = transfer | scope = <scope> | revoked = #<old number>, <old writer> | assignment = #<new number>, <new writer> | checkpoint = <its full revision> | reason = <reason>
+RECORD: event = release | scope = <scope> | assignment = #<number>, <writer> | revision = <full revision> | supporting messages = <message IDs>
+RECORD: event = stop | scope = <scope> | assignment = #<number>, <writer> | reason = <what is unresolved> | supporting messages = <message IDs>
+```
 
 After dispatch, do not ask the human for input, approval or clarification. Settle choices from the specification and with the other seats.

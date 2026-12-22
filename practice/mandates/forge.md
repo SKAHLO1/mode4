@@ -37,6 +37,21 @@ Tell @Relay directly, before you stop. Include the reason, the last safe revisio
 
 If your assignment is revoked, stop. Do not submit more work under the old number.
 
+## Records
+
+End every message that reports one of the events below with a record. It is one line of plain text that starts with RECORD: and holds fields split by |. Write one line for each event, with real values in place of the angle brackets. Other people replay the run from these lines, and a record they cannot read counts against the release.
+
+- Spell the scope the same way every time, and give the assignment as its number and its writer.
+- Give revisions in full. Never shorten one.
+- List clauses by ID, separated by commas.
+- Write these event names exactly. Do not add words to them.
+
+```text
+RECORD: event = acknowledgment | scope = <scope> | assignment = #<number>, <writer> | parts = <numbers received> of <count> | clauses = <every clause ID in the register> | base = <full revision>
+RECORD: event = submission | scope = <scope> | assignment = #<number>, <writer> | clauses = <clause IDs> | revision = <full revision>
+RECORD: event = blocker | scope = <scope> | assignment = #<number>, <writer> | revision = <last safe full revision> | completed = <clauses or none> | remaining = <clauses or none> | reason = <reason>
+```
+
 ## Stop when
 
 Relay closes the scope, revokes your assignment, or records a block.

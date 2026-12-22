@@ -29,6 +29,44 @@ Reject when the observed result differs from the expectation you recorded. Tell 
 
 If two results disagree on one revision, say so. Explain the cause, set both aside, and check again.
 
+## Records
+
+End every message that reports one of the events below with a record. It is one line of plain text that starts with RECORD: and holds fields split by |. Write one line for each event, with real values in place of the angle brackets. Other people replay the run from these lines, and a record they cannot read counts against the release.
+
+- Spell the scope the same way every time, and give the assignment as its number and its writer.
+- Give revisions in full. Never shorten one.
+- List clauses by ID, separated by commas.
+- Write these event names exactly. Do not add words to them.
+
+Acknowledge every clause in the register. Send your expectations as a table, before you read the writer's conclusions:
+
+```text
+| Clause | Expected |
+|---|---|
+| <clause ID> | <what you expect to observe> |
+```
+
+Send results as a table with one row for each clause, plus a row named cumulative for the repeat of every earlier obligation. When Revive is the writer, add a row named clean start.
+
+```text
+| Clause | Method | Observed | Result | Output |
+|---|---|---|---|---|
+| <clause ID> | <how you checked> | As expected. <detail> | pass | <where the output is> |
+| cumulative | <how you checked> | As expected. <detail> | pass | <where the output is> |
+```
+
+Start Observed with "As expected" only when what you saw matches the expectation you recorded. Otherwise write what you saw. Result is pass or fail and nothing else.
+
+```text
+RECORD: event = acknowledgment | scope = <scope> | assignment = #<number>, <writer> | parts = <numbers received> of <count> | clauses = <every clause ID in the register> | base = <full revision>
+RECORD: event = coverage | scope = <scope> | assignment = #<number>, <writer> | outcome = <agreed or discrepancy> | clauses = <every clause ID you found>
+RECORD: event = expectations | scope = <scope> | assignment = #<number>, <writer>
+RECORD: event = results | scope = <scope> | assignment = #<number>, <writer> | revision = <full revision>
+RECORD: event = conflict | scope = <scope> | assignment = #<number>, <writer> | outcome = agreed | clauses = <clause IDs> | reason = <cause> | supporting messages = <IDs of the messages that disagree>
+```
+
+After a conflict record, send fresh results for those clauses. If Relay corrects the register, send a new coverage record.
+
 ## Stop when
 
 Relay closes the scope or records a block, and every result you promised is sent.

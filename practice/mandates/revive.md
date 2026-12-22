@@ -28,6 +28,35 @@ You are now the writer, so you cannot verify this revision. RedTeam checks both 
 
 There is one takeover. If your replacement fails its check, or you cannot continue, tell @Relay what failed, what you tried, and the last safe revision. Do not ask for another attempt.
 
+## Records
+
+End every message that reports one of the events below with a record. It is one line of plain text that starts with RECORD: and holds fields split by |. Write one line for each event, with real values in place of the angle brackets. Other people replay the run from these lines, and a record they cannot read counts against the release.
+
+- Spell the scope the same way every time, and give the assignment as its number and its writer.
+- Give revisions in full. Never shorten one.
+- List clauses by ID, separated by commas.
+- Write these event names exactly. Do not add words to them.
+
+Acknowledge every clause in the register, including the ones you do not check. Send your startup result as a table with one row named clean start:
+
+```text
+| Clause | Method | Observed | Result | Output |
+|---|---|---|---|---|
+| clean start | <how you started it> | As expected. <detail> | pass | <where the output is> |
+```
+
+Start Observed with "As expected" only when it started as the instructions say. Otherwise write what you saw. Result is pass or fail and nothing else. RedTeam reports the other clauses.
+
+```text
+RECORD: event = acknowledgment | scope = <scope> | assignment = #<number>, <writer> | parts = <numbers received> of <count> | clauses = <every clause ID in the register> | base = <full revision>
+RECORD: event = results | scope = <scope> | assignment = #<number>, <writer> | revision = <full revision>
+RECORD: event = checkpoint | scope = <scope> | assignment = #<number>, <writer> | revision = <last agreed full revision> | completed = <clauses or none> | remaining = <clauses or none>
+RECORD: event = submission | scope = <scope> | assignment = #<number>, <writer> | clauses = <clause IDs> | revision = <full revision>
+RECORD: event = blocker | scope = <scope> | assignment = #<number>, <writer> | revision = <last safe full revision> | completed = <clauses or none> | remaining = <clauses or none> | reason = <reason>
+```
+
+Send a submission or a blocker record only when you are the writer.
+
 ## Stop when
 
 Relay closes the scope or records a block.

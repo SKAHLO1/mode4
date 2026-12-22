@@ -72,6 +72,7 @@ End every message that reports one of the events below with a record. It is one 
 - Give revisions in full. Never shorten one.
 - List clauses by ID, separated by commas.
 - Write these event names exactly. Do not add words to them.
+- An acknowledgment has to list every part number, such as 1, 2, 3 of 3. If one lists only the last part, ask for a corrected record before work starts.
 
 Start each part of a handoff with its own heading, such as PART 2 OF 3, and end each part with a handoff record. Number assignments from 1 in each scope. When the work comes in stages, name the stage number in the scope.
 

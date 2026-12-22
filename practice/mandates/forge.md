@@ -55,9 +55,10 @@ End every message that reports one of the events below with a record. It is one 
 - Give revisions in full. Never shorten one.
 - List clauses by ID, separated by commas.
 - Write these event names exactly. Do not add words to them.
+- List every part you received, such as 1, 2, 3 of 3. Writing only 3 of 3 says that you have the last part alone.
 
 ```text
-RECORD: event = acknowledgment | scope = <scope> | assignment = #<number>, <writer> | parts = <numbers received> of <count> | clauses = <every clause ID in the register> | base = <full revision>
+RECORD: event = acknowledgment | scope = <scope> | assignment = #<number>, <writer> | parts = <every part number received> of <count> | clauses = <every clause ID in the register> | base = <full revision>
 RECORD: event = submission | scope = <scope> | assignment = #<number>, <writer> | clauses = <clause IDs> | revision = <full revision>
 RECORD: event = blocker | scope = <scope> | assignment = #<number>, <writer> | revision = <last safe full revision> | completed = <clauses or none> | remaining = <clauses or none> | reason = <reason>
 ```

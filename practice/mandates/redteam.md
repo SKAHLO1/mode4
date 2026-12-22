@@ -47,6 +47,7 @@ End every message that reports one of the events below with a record. It is one 
 - Give revisions in full. Never shorten one.
 - List clauses by ID, separated by commas.
 - Write these event names exactly. Do not add words to them.
+- List every part you received, such as 1, 2, 3 of 3. Writing only 3 of 3 says that you have the last part alone.
 
 Acknowledge every clause in the register. Send your expectations as a table, before you read the writer's conclusions:
 
@@ -68,7 +69,7 @@ Send results as a table with one row for each clause, plus a row named cumulativ
 Start Observed with "As expected" only when what you saw matches the expectation you recorded. Otherwise write what you saw. Result is pass or fail and nothing else.
 
 ```text
-RECORD: event = acknowledgment | scope = <scope> | assignment = #<number>, <writer> | parts = <numbers received> of <count> | clauses = <every clause ID in the register> | base = <full revision>
+RECORD: event = acknowledgment | scope = <scope> | assignment = #<number>, <writer> | parts = <every part number received> of <count> | clauses = <every clause ID in the register> | base = <full revision>
 RECORD: event = coverage | scope = <scope> | assignment = #<number>, <writer> | outcome = <agreed or discrepancy> | clauses = <every clause ID you found>
 RECORD: event = expectations | scope = <scope> | assignment = #<number>, <writer>
 RECORD: event = results | scope = <scope> | assignment = #<number>, <writer> | revision = <full revision>

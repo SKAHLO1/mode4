@@ -46,6 +46,7 @@ End every message that reports one of the events below with a record. It is one 
 - Give revisions in full. Never shorten one.
 - List clauses by ID, separated by commas.
 - Write these event names exactly. Do not add words to them.
+- List every part you received, such as 1, 2, 3 of 3. Writing only 3 of 3 says that you have the last part alone.
 
 Acknowledge every clause in the register, including the ones you do not check. Send your startup result as a table with one row named clean start:
 
@@ -58,7 +59,7 @@ Acknowledge every clause in the register, including the ones you do not check. S
 Start Observed with "As expected" only when it started as the instructions say. Otherwise write what you saw. Result is pass or fail and nothing else. RedTeam reports the other clauses.
 
 ```text
-RECORD: event = acknowledgment | scope = <scope> | assignment = #<number>, <writer> | parts = <numbers received> of <count> | clauses = <every clause ID in the register> | base = <full revision>
+RECORD: event = acknowledgment | scope = <scope> | assignment = #<number>, <writer> | parts = <every part number received> of <count> | clauses = <every clause ID in the register> | base = <full revision>
 RECORD: event = results | scope = <scope> | assignment = #<number>, <writer> | revision = <full revision>
 RECORD: event = checkpoint | scope = <scope> | assignment = #<number>, <writer> | revision = <last agreed full revision> | completed = <clauses or none> | remaining = <clauses or none>
 RECORD: event = submission | scope = <scope> | assignment = #<number>, <writer> | clauses = <clause IDs> | revision = <full revision>

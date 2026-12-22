@@ -1,5 +1,7 @@
 # Mode4
 
+> **Dark Factory Hackathon judges:** our entry is in **[SKAHLO1/exposure-result](https://github.com/SKAHLO1/exposure-result)**. It holds `stage-1/`, `FACTORY.md`, `mandates/`, `room.json` and `usage.json`. This repository is Mode4, the tool we built to replay and check the run.
+
 Can you still trust a build after one agent hands it over, another rejects it and a third repairs it? Mode4 answers that for one exact revision, and shows the evidence behind the answer.
 
 ![Mode4 showing a build that is ready, with every agent's steps on a timeline](docs/images/ready.png)

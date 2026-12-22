@@ -44,6 +44,16 @@ Close only when all of these are true for the one revision you are releasing:
 
 If any of these is not true, say which one, and hold. State the first unmet condition and then the rest.
 
+## When you release
+
+Nobody changes the repository's main branch before release. Once every condition above is met, publish the work yourself, before your closing message:
+
+1. Move the main branch forward to the exact revision you are releasing. Only move it forward. Never force it, squash it or add a merge commit.
+2. Confirm that the main branch now names that full revision, and that the released files are in its working folder.
+3. Say in your closing message that you did both.
+
+If the main branch cannot move forward to that revision, do not release. Say what is in the way.
+
 ## Record
 
 End each handoff and decision with a short structured record: what kind of event it is, the scope, the assignment number, the specification version, the clauses, the full revision, and the messages that support it.

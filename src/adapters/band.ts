@@ -34,6 +34,8 @@ interface ScopeMemory {
   stage: number;
   specId: string | null;
   suites: string[];
+  /** The last register, so that sending the same one again is not taken for a change. */
+  register: string | null;
   expected: Map<string, string>;
   checkpoints: { id: string; messageId: string; revision: string | null }[];
   /** Failed and passed checks, so a reconciliation can name the ones it settles. */
@@ -337,6 +339,7 @@ export function readBandRoom(raw: Json, fallbackTitle: string): Recording {
       stage,
       specId: null,
       suites: [...REQUIRED_SUITES],
+      register: null,
       expected: new Map(),
       checkpoints: [],
       checks: [],
@@ -571,6 +574,9 @@ export function readBandRoom(raw: Json, fallbackTitle: string): Recording {
     remember();
 
     function pushScope(register: ReturnType<typeof readRegister>, spec: string) {
+      const content = JSON.stringify([spec, register]);
+      if (memory.register === content) return;
+      memory.register = content;
       if (register.suites.length > 0) memory.suites = [...new Set([...REQUIRED_SUITES, ...register.suites])];
       push(
         {

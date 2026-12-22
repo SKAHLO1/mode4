@@ -43,6 +43,18 @@ describe('BAND room downloads', () => {
     expect([...state.ledger.scopes.values()][0]).toMatchObject({ owner: 'revive', epoch: 2 });
   });
 
+  it('asks for a new review only when the register changes during a takeover', () => {
+    const scopes = (messages: RoomMessage[]) => read(messages).events.filter((event) => event.kind === 'scope');
+    expect(scopes(takeover())).toHaveLength(1);
+    const changed = takeover().map((message, at) => (at === 10 ? { ...message, content: message.content.replace('It prints 2.', 'It prints 3.') } : message));
+    expect(scopes(changed)).toHaveLength(2);
+    expect(codes(changed)).toContain('coverage-pending');
+  });
+
+  it('does not take "2 of 2" as receipt of both parts', () => {
+    expect(codes(change(3, (text) => text.replace('parts = 1, 2 of 2', 'parts = 2 of 2')))).toContain('missing-parts');
+  });
+
   it('does not depend on the order of messages in the file', () => {
     expect(read(run().toReversed()).events).toEqual(read(run()).events);
   });
@@ -141,7 +153,7 @@ describe('BAND room downloads', () => {
         .replace(/<message IDs>|<IDs of[^>]+>/, messageId(RESULTS))
         .replace(/<[^>]*revision>/g, BASE)
         .replace(/<[^>]*(?:clause)[^>]*>/g, 'R1, R2')
-        .replace(/<(?:number|numbers received)> of <count>/, '1 of 2')
+        .replace(/<(?:number|every part number received)> of <count>/, '1 of 2')
         .replace(/#<old number>/, '#1')
         .replace(/#<(?:new )?number>/, '#1')
         .replace(/<[^>]*writer>/g, 'Forge')

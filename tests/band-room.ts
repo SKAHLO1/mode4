@@ -104,7 +104,7 @@ export const takeover = (): RoomMessage[] =>
     ['Forge', `${RELAY} I am stuck.\n\nRECORD: event = blocker | ${scope} | assignment = #1, Forge | revision = ${BASE} | completed = none | remaining = R1, R2 | reason = The bell is missing`],
     ['Relay', `${ALL} Moving it.\n\nRECORD: event = transfer | ${scope} | revoked = #1, Forge | assignment = #2, Revive | checkpoint = ${BASE} | reason = Forge is blocked`],
     ['Relay', `${ALL}\n\nPART 1 OF 2: the task.\n\n${handoff(1, '#2, Revive', BASE)}`],
-    ['Relay', `${ALL}\n\nPART 2 OF 2: the register.\n\n${handoff(2, '#2, Revive', BASE)}`],
+    ['Relay', `${ALL}\n\nPART 2 OF 2: the register, again.\n\n${REGISTER}\n\n${handoff(2, '#2, Revive', BASE)}`],
     ['Forge', ack('#2, Revive', BASE)],
     ['Revive', ack('#2, Revive', BASE)],
     ['RedTeam', ack('#2, Revive', BASE)],

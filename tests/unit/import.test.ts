@@ -60,10 +60,8 @@ describe('import validation', () => {
     expect(event.polluted).toBeUndefined();
   });
 
-  it('explains broken JSON and BAND downloads', () => {
+  it('explains broken JSON', () => {
     expect(() => importText('{"a":', 'x.json')).toThrow(/not valid JSON/);
-    const band = JSON.stringify({ exportedAt: '', filters: {}, messages: [], room: {}, scope: 'full' });
-    expect(() => importText(band, 'room.json')).toThrow(/BAND room download/);
   });
 
   it('enforces the size limit and rejects empty and binary files', async () => {

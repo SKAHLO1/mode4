@@ -1,20 +1,13 @@
 /**
  * Reads files chosen by the user. Everything stays in memory on this device.
  *
- * Mode4 recordings are supported in full. BAND room downloads are recognised and refused:
- * no authorized sample has been inspected, so any mapping would be a guess.
- * See docs/BAND-INTEGRATION.md.
+ * Mode4 recordings are supported in full. BAND room downloads go through `band.ts`.
  */
+import { looksLikeBandDownload, readBandRoom } from './band.ts';
 import { RecordingError, parseRecording } from '../domain/schema.ts';
 import type { Recording } from '../domain/schema.ts';
 
 export const MAX_IMPORT_BYTES = 10 * 1024 * 1024;
-
-/** Key names published in the buildathon's own submission checker. */
-const BAND_DOWNLOAD_KEYS = ['exportedAt', 'messages', 'room', 'scope'];
-
-const looksLikeBandDownload = (value: unknown): boolean =>
-  typeof value === 'object' && value !== null && BAND_DOWNLOAD_KEYS.every((key) => Object.hasOwn(value, key));
 
 export function importText(text: string, name: string): Recording {
   let value: unknown;
@@ -23,11 +16,8 @@ export function importText(text: string, name: string): Recording {
   } catch {
     throw new RecordingError('This file is not valid JSON. It may be incomplete. Export it again and retry.');
   }
-  if (looksLikeBandDownload(value))
-    throw new RecordingError(
-      'This looks like a BAND room download. Mode4 cannot read those yet, because no approved sample has been checked. Import a Mode4 recording instead.',
-    );
-  return parseRecording(value, name.replace(/\.json$/i, '').slice(0, 80) || 'Imported run');
+  const title = name.replace(/\.json$/i, '').slice(0, 80) || 'Imported run';
+  return looksLikeBandDownload(value) ? readBandRoom(value, title) : parseRecording(value, title);
 }
 
 export async function importFile(file: File): Promise<Recording> {

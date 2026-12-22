@@ -57,7 +57,7 @@ export function Import({ open, importedCount, onClose, onImport, onClear }: Impo
           Close
         </button>
       </div>
-      <p>Choose a Mode4 JSON recording, up to 10 MB. It stays on this device and is forgotten when you reload.</p>
+      <p>Choose a Mode4 recording or a full-session room download from BAND, up to 10 MB. It stays on this device and is forgotten when you reload.</p>
       <div
         className={`drop ${over ? 'over' : ''}`}
         onDragOver={(event) => {

@@ -4,6 +4,7 @@ import { pathToFileURL } from 'node:url';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
+import { download, run } from '../band-room.ts';
 
 type Loose = Record<string, unknown>;
 const recovery = () =>
@@ -191,7 +192,7 @@ test('explains bad files, stays usable, and then accepts a good one', async ({ p
   await load(page, '{ not json');
   await expect(alert).toContainText('not valid JSON');
   await load(page, { exportedAt: '', filters: {}, messages: [], room: {}, scope: 'full' });
-  await expect(alert).toContainText('BAND room download');
+  await expect(alert).toContainText('No agent named Relay');
   const broken = recovery();
   delete broken.events[3]?.seq;
   await load(page, broken);
@@ -200,6 +201,22 @@ test('explains bad files, stays usable, and then accepts a good one', async ({ p
   await expect(alert).toContainText('The limit is 10 MB');
   await load(page, recovery());
   await expect(page.locator('.origin')).toHaveText('Imported file');
+});
+
+test('replays a BAND room, and holds when a record cannot be read', async ({ page }) => {
+  await page.getByRole('button', { name: 'Open recording' }).click();
+  await load(page, download(run()));
+  await expect(page.locator('.origin')).toHaveText('BAND room download');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Invented room');
+  await expect(eligibility(page)).toContainText('Ready');
+  await expect(page.locator('.origin-note')).toContainText('People sent 1 message');
+  const messages = run();
+  const results = messages[9] as (typeof messages)[number];
+  results.content = results.content.replace('| pass |', '| mostly |');
+  await page.getByRole('button', { name: 'Open recording' }).click();
+  await load(page, download(messages));
+  await expect(eligibility(page)).toContainText('Hold');
+  await expect(page.getByText(/could not be read/).first()).toBeVisible();
 });
 
 test('a conflicting copy holds the decision', async ({ page }) => {

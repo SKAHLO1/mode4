@@ -154,6 +154,12 @@ export interface StopEvent extends Base {
   outstanding: string[];
 }
 
+/** A record that exists but could not be understood. It may have been a failure, so it holds the decision. */
+export interface UnreadEvent extends Base {
+  kind: 'unread';
+  reason: string;
+}
+
 export type Mode4Event =
   | ScopeEvent
   | AssignmentEvent
@@ -166,16 +172,18 @@ export type Mode4Event =
   | CandidateEvent
   | CheckEvent
   | CloseEvent
-  | StopEvent;
+  | StopEvent
+  | UnreadEvent;
 
 export type Kind = Mode4Event['kind'];
 
 /**
  * synthetic  illustrative events, written by hand or generated
  * local-run  written by the practice factory from real commits and real checks
+ * band-room  read from a BAND download by this app. A recording file cannot claim it
  * unknown    nothing was declared
  */
-export type Origin = 'synthetic' | 'local-run' | 'unknown';
+export type Origin = 'synthetic' | 'local-run' | 'band-room' | 'unknown';
 
 export interface RecordingMeta {
   title: string;
@@ -461,6 +469,8 @@ function parseEvent(raw: unknown, path: string, issues: Issue[]): Mode4Event | u
         supports: r.texts('supports'),
         outstanding: r.texts('outstanding'),
       };
+    case 'unread':
+      return { ...base, kind: 'unread', reason: r.text('reason') };
     default:
       issues.push({ path: `${path}.kind`, message: `unknown event kind ${JSON.stringify(raw.kind ?? null).slice(0, 60)}` });
       return undefined;

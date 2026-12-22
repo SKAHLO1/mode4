@@ -49,7 +49,7 @@ export const plural = (count: number, one: string, many = `${one}s`) => `${count
 export const toneOf = (event: Mode4Event): 'good' | 'bad' | 'neutral' => {
   if (event.kind === 'check') return event.result === 'pass' ? 'good' : 'bad';
   if (event.kind === 'close') return 'good';
-  if (event.kind === 'stop' || event.kind === 'blocker') return 'bad';
+  if (event.kind === 'stop' || event.kind === 'unread' || event.kind === 'blocker') return 'bad';
   if (event.kind === 'reconcile') return event.outcome === 'agreed' ? 'neutral' : 'bad';
   return 'neutral';
 };

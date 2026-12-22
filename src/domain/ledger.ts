@@ -222,6 +222,12 @@ function apply(ledger: Ledger, event: Mode4Event, seen: ReadonlySet<string>): vo
         );
   };
 
+  if (event.kind === 'unread')
+    return violation(
+      'unread-record',
+      `A record from ${SEAT_NAMES[event.actor]} could not be read: ${event.reason}`,
+      'Read the original message, then record it again in a new run',
+    );
   if (RELAY_ONLY.includes(event.kind) && event.actor !== 'relay')
     return note(`Only Relay can record this. ${SEAT_NAMES[event.actor]} does not have that authority`);
   if (event.kind === 'close') return requireRefs(event.supports);

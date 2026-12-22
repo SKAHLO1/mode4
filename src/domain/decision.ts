@@ -21,6 +21,7 @@ export type ReasonCode =
   | 'ambiguous-order'
   | 'mixed-runs'
   | 'missing-reference'
+  | 'unread-record'
   | 'epoch-jump'
   | 'owner-without-transfer'
   | 'part-count-changed'

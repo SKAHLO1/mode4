@@ -41,6 +41,7 @@ const KIND_TITLES: Record<Mode4Event['kind'], string> = {
   check: 'Check recorded',
   close: 'Release recorded',
   stop: 'Run stopped',
+  unread: 'Record not readable',
 };
 
 export const titleOf = (event: Mode4Event): string => event.title ?? KIND_TITLES[event.kind];
@@ -86,6 +87,7 @@ export function describe(event: Mode4Event): string {
     case 'checkpoint':
     case 'blocker':
     case 'transfer':
+    case 'unread':
       return event.reason;
     case 'candidate':
       return event.phase === 'integrated'

@@ -10,6 +10,7 @@ import { Portrait, RECORDED, VERDICT, plural, seatName } from './parts.tsx';
 const ORIGIN = {
   synthetic: 'Demonstration data',
   'local-run': 'Local practice run',
+  'band-room': 'BAND room download',
   unknown: 'Source not stated',
 } as const;
 
@@ -30,7 +31,8 @@ export function Hero({ track, state, explanation, visible, excludedCount, playin
     ? visible.findLast((event) => event.kind === 'check' && event.clause === meta.scene?.clause)
     : undefined;
   const empty = lastLook?.kind === 'check' && lastLook.result === 'fail';
-  const note = track.imported
+  const fromBand = meta.origin === 'band-room';
+  const note = track.imported && !fromBand
     ? `This file describes itself as: ${ORIGIN[meta.origin].toLowerCase()}. Mode4 cannot confirm that.`
     : meta.originNote;
 
@@ -44,7 +46,7 @@ export function Hero({ track, state, explanation, visible, excludedCount, playin
       )}
       <div className="hero-copy">
         <span className={`origin origin-${track.imported ? 'unknown' : meta.origin}`}>
-          {track.imported ? 'Imported file' : ORIGIN[meta.origin]}
+          {track.imported && !fromBand ? 'Imported file' : ORIGIN[meta.origin]}
         </span>
         <h1 id="run-title">{meta.title}</h1>
         {meta.question && <p className="question">{meta.question}</p>}
